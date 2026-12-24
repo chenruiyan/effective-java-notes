@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Effective Java 学习笔记总集</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fffefa;--panel:#f7f6f0;--ink:#202d34;--text:#344148;--muted:#636e70;--line:#e4e4dc;--accent:#b64624;--hot:#e9653f;--blush:#fbece4;--teal:#22645a;--ice:#e7f1ed;--bar:72px;--body:17px;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",serif;--ui:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+html.dark{--paper:#171f24;--panel:#1e292e;--ink:#f8f3ea;--text:#dfdfdb;--muted:#a8b6b8;--line:#354249;--accent:#ff9979;--blush:#402e2a;--teal:#92d6c5;--ice:#1e3835;color-scheme:dark}
+html{scroll-padding-top:calc(var(--bar) + 23px);color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--text);font:var(--body)/1.88 var(--ui);overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}
+button{background:none;border:0;padding:0}
+a{text-decoration:none;color:inherit}a:hover,button:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+[hidden],html:not(.js) .enhanced{display:none!important}
+svg{display:block}.icon{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{position:sticky;top:0;z-index:15;background:var(--paper);border-bottom:1px solid var(--line)}
+.head,.shell{max-width:1300px;margin:auto;padding:0 48px}
+.head,.brand,.tools,.tool,.external,.round,.search,.chapter,.codebar,.actions,.mini,.foot,.stat{display:flex;align-items:center}
+.head{height:var(--bar);justify-content:space-between}
+.brand{gap:11px;color:var(--ink)}.brand b{font:700 26px/1.15 var(--serif);letter-spacing:-1.1px}
+.brand span{margin-left:6px;padding-left:18px;border-left:1px solid var(--line);color:var(--muted);font-size:14px;line-height:20px;letter-spacing:1.6px}
+.tools{gap:8px}.tool,.round{height:36px;min-width:36px;justify-content:center;border-radius:8px;color:var(--text)}
+.tool:hover,.round:hover{background:var(--panel)}
+.tool{font:600 18px var(--serif)}.external{gap:5px;padding-left:19px;margin-left:11px;border-left:1px solid var(--line);font-size:14px;font-weight:500;line-height:20px}
+.external svg{width:16px;height:16px}.mobile,.sun,.dark .moon{display:none}.dark .sun{display:block}
+#track{position:absolute;bottom:-1px;left:0;height:2px;background:var(--hot);width:0}
+.shell{display:grid;grid-template-columns:268px minmax(0,1fr);gap:clamp(44px,6vw,90px)}
+aside{height:calc(100vh - var(--bar) - 1px);position:sticky;top:calc(var(--bar) + 1px);border-right:1px solid var(--line);padding:43px 29px 36px 0;overflow:auto;scrollbar-width:thin}
+.stat{justify-content:space-between;margin-bottom:18px;font-size:14px;font-weight:650;color:var(--ink);letter-spacing:.06em}
+.stat small{font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0}
+.search{background:var(--panel);padding:8px 10px;gap:8px;border:1px solid var(--line);border-radius:8px;color:var(--muted);margin-bottom:30px}
+.search .icon{width:16px;height:16px}
+.search input{background:none;border:0;min-width:0;width:100%;font-size:14px;line-height:22px;outline:0;color:var(--ink);padding:0}
+.search:focus-within{border-color:var(--accent)}
+kbd{font:12px var(--mono);border:1px solid var(--line);background:var(--paper);padding:2px 5px;border-radius:4px}
+.chapter{gap:8px;margin:0 0 12px;font-size:14px;font-weight:650;color:var(--ink)}
+.chapter span{font:600 12px var(--mono);color:var(--muted)}
+.entry{display:flex;align-items:flex-start;font-size:14px;font-weight:650;color:var(--accent);background:var(--blush);padding:10px 12px;line-height:1.55;border-radius:6px;gap:9px}
+.entry span{font:600 13px/1.7 var(--mono)}
+.toc{padding:0;list-style:none;margin:13px 0 28px 19px;border-left:1px solid var(--line)}
+.toc a{font-size:14px;display:block;position:relative;padding:7px 16px;color:var(--muted);line-height:1.75}
+.toc .on,.toc a:hover{color:var(--accent)}
+.toc .on:before{content:"";position:absolute;left:-4px;top:calc(50% - 3.5px);width:7px;height:7px;border-radius:50%;background:var(--hot)}
+.aside-end{border-top:1px solid var(--line);padding-top:20px;margin-top:22px;font-size:13px;color:var(--muted)}
+.aside-end b{font:italic 16px var(--serif);display:block;margin-bottom:5px}
+#hits{padding:0;list-style:none;font-size:14px}
+#hits a{display:block;border-bottom:1px solid var(--line);padding:10px 3px;color:var(--ink)}
+#hits a:hover{color:var(--accent)}#hits small{display:block;color:var(--muted)}
+main{min-width:0;width:100%;max-width:820px;padding:44px 0 70px}
+.hero{display:flex;position:relative;align-items:center;justify-content:space-between;gap:14px;padding:2px 0 28px;border-bottom:1px solid var(--line)}
+.eyebrow,.mini{font:600 12px/1.5 var(--mono);letter-spacing:1px;color:var(--accent)}
+.eyebrow{display:flex;gap:13px;align-items:center}.eyebrow span{font:500 13px var(--ui);letter-spacing:.05em;color:var(--muted);padding-left:13px;border-left:1px solid var(--line)}
+h1,h2,h3{color:var(--ink);line-height:1.45;margin:0}h1{font:700 clamp(33px,3.15vw,46px)/1.35 var(--serif);margin:14px 0 9px;letter-spacing:-.04em}
+.en{font:italic 20px/1.42 var(--serif);color:var(--muted);margin:0}
+.art{flex:0 0 auto;width:23%;max-width:184px;min-width:125px}
+article{margin-bottom:32px}
+p{margin:12px 0}strong,b{color:var(--ink)}
+.lead{margin:25px 0 10px;color:var(--text);line-height:1.92}
+.lead strong{background:linear-gradient(transparent 68%,var(--blush) 68%);color:var(--ink)}
+h2{font-size:1.38em;display:flex;align-items:baseline;gap:14px;letter-spacing:-.025em;margin:0 0 15px}
+h2 em{color:var(--accent);font:500 .70em var(--mono);letter-spacing:-.03em}
+h3{font-size:1.07em;margin:25px 0 10px}
+section{padding-top:34px}
+section+section{border-top:1px solid var(--line);margin-top:37px}
+code,kbd,pre{font-family:var(--mono)}code{font-size:.89em;color:var(--teal);border-radius:4px;background:var(--ice);padding:2px 5px;overflow-wrap:anywhere}
+.code{background:#1c2932;border-radius:12px;color:#e9eced;margin:18px 0;overflow:hidden}
+.codebar{border-bottom:1px solid #35424b;padding:11px 19px;justify-content:space-between;color:#bac9d0;line-height:1.55;font-size:13px;gap:10px}
+.codebar>span{font:13px var(--mono);color:#c6d0d5;display:flex;align-items:center;gap:9px}
+.codebar>span:before{content:"";width:7px;height:7px;border-radius:50%;background:#fa916a}
+.codebar button,.codebar a{color:#dae4e6;display:flex;align-items:center;gap:6px}
+.codebar .icon{height:15px;width:15px}
+.codebar button:hover,.codebar a:hover{color:#ffb890}
+.actions{gap:17px}
+pre{overflow:auto;padding:20px 22px;font-size:.88em;line-height:1.8;tab-size:4;margin:0;max-height:560px}
+pre code{font:inherit;white-space:pre;color:inherit;background:none;padding:0}
+.kw{color:#ff997c}.type{color:#92cef7}.str{color:#b5dfae}.num{color:#eec488}.comm{color:#9bb2be}.fn{color:#90dfcd}
+details{margin:12px 0}summary{list-style:none;display:flex;gap:12px;align-items:center;line-height:1.7;color:var(--ink);font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";margin-left:auto;color:var(--accent);font:normal 22px/1 var(--mono)}
+details[open]>summary:after{content:"−"}
+details p{margin:10px 0 0}
+.peek{background:var(--panel);border:1px solid var(--line);padding:14px 19px;border-radius:9px;font-size:.95em}
+.peek summary{font-weight:550}.peek summary:before{content:"?";font:italic 700 19px Georgia;color:var(--accent)}
+table{width:100%;border-collapse:collapse;line-height:1.8;font-size:.94em;margin:16px 0 23px}
+th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid var(--line)}
+th{background:var(--panel);color:var(--muted);font-size:.9em;font-weight:600}
+td:first-child{font-weight:600;color:var(--ink);width:25%}
+.word td:first-child{width:33%;font:600 1.07em/1.65 var(--serif);color:var(--teal)}
+.note{border-left:3px solid var(--hot);padding:2px 0 2px 17px;margin:20px 0 0;font-size:.97em}
+.note p{margin:0 0 4px}
+.sim{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:21px 24px;margin:21px 0}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.controls input,.controls select{background:var(--paper);padding:8px 10px;border-radius:6px;border:1px solid var(--line);line-height:1.6;font-size:16px}
+.controls input{width:50%;min-width:90px;flex:1}.controls select{min-width:95px;height:44px}.controls button{font-size:14px;padding:6px 8px;color:var(--accent)}
+.sim output{display:block;padding-top:13px;font-size:.93em}.sim output strong{color:var(--teal);font:600 1.05em var(--mono)}
+.sim .bad{color:var(--accent)}.small{font-size:.87em;color:var(--muted)}
+details.src{border:1px solid var(--line);padding:13px 17px;border-radius:9px}
+.quote{font-family:var(--serif);font-size:1.13em;line-height:1.65;margin:8px 0 12px;color:var(--ink)}
+[lang=ja]{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif}
+.quiz{border-top:1px solid var(--line);margin-top:16px}
+.quiz details{margin:0;padding:18px 4px;border-bottom:1px solid var(--line)}
+.quiz summary span{color:var(--teal);font:500 14px var(--mono)}
+.quiz details p{margin-left:30px}.foot{justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);margin-top:32px}.foot a{color:var(--accent)}
+.shade{display:none}.skip{position:fixed;top:-100px;background:var(--paper);z-index:30;padding:6px 20px}.skip:focus{top:0}
+@media(max-width:1100px){.head,.shell{padding:0 32px}.shell{grid-template-columns:242px minmax(0,1fr);gap:40px}aside{padding-right:20px}.art{width:20%}.en{font-size:18px}}
+@media(max-width:900px){
+ :root{--bar:60px;--body:16px}.head,.shell{padding:0 24px}.shell{display:block}
+ .js .mobile{display:flex}.brand{margin-right:auto;gap:7px}.menu{margin-right:10px;margin-left:-8px}
+ main{margin:auto;padding-top:30px}.js aside{display:none;position:fixed;left:0;top:calc(var(--bar) + 1px);width:min(330px,88%);padding:24px;z-index:12;background:var(--paper)}
+ html:not(.js) aside{height:auto;position:static;border:0;padding:20px 0 0}
+ body.show aside{display:block}body.show .shade{display:block;position:fixed;inset:var(--bar) 0 0 0;background:#14222f50;z-index:10}
+ .art{width:24%}h1{font-size:clamp(30px,5vw,40px)}.hero{padding-bottom:22px}
+}
+@media(max-width:620px){
+ .brand span,.brand svg,.external b,kbd{display:none}.brand b{font-size:22px}.tools{gap:2px}.external{border:0;margin:0;padding:8px}.external svg{width:18px;height:18px}
+ .head,.shell{padding:0 20px}.menu{margin-right:4px}.hero{display:block}.art{display:none}
+ h1{font-size:clamp(24px,6.65vw,33px);letter-spacing:-.035em;margin:15px 0 7px}.en{font-size:17px}.lead{margin-top:19px}
+ section{padding-top:23px}section+section{margin-top:26px}h2{font-size:1.24em;gap:10px}
+ .codebar{padding:10px 13px}pre{font-size:.8em;padding:15px 14px;line-height:1.85}
+ .code.smallcode code{white-space:pre-wrap}.peek{padding:12px 14px}th,td{padding:11px 7px}td:first-child{width:29%}
+ .word td:first-child{width:35%;line-height:1.45}.sim{padding:15px}.controls{gap:6px}
+ .actions{gap:13px}.quiz summary{align-items:baseline}.eyebrow span{font-size:12px}
+}
+@media(min-width:901px) and (max-width:1020px){.art{display:none}}
+@media print{.tools,aside,header,.sim,.actions,.foot,.shade{display:none!important}.shell,main{display:block;padding:0;margin:0;max-width:none}body{font-size:11pt}html.dark{--paper:white;--text:#111;--ink:#111;--panel:#eee;--muted:#444;--accent:#9c3218;--teal:#15473e;--ice:white;--line:#ccc}.code{background:#eee;color:#111;break-inside:auto}.code *{color:#111!important}pre{max-height:none;overflow:visible}pre code{white-space:pre-wrap}h2,h3,summary{break-after:avoid}tr,details:not(.src){break-inside:avoid}section+section{margin-top:14px}section{padding-top:15px}}
+@supports not (aspect-ratio:1/1){
+.brand svg,.chapter span,.entry span,.search .icon,.codebar .icon,.codebar>span:before,.peek summary:before,.controls>*,.quiz summary span{margin-right:9px}
+.eyebrow span,.external svg,.actions button{margin-left:10px}
+h2 em{margin-right:12px}
+.shade{top:var(--bar);left:0;bottom:0;right:0}
+}
+@media(max-width:620px){
+.example-table,.example-table tbody,.example-table tr,.example-table td{display:block;width:100%}
+.example-table thead{display:none}.example-table tr{border-bottom:1px solid var(--line);padding:10px 0}
+.example-table td{border:0;padding:1px 0}.example-table td:first-child{width:100%;font-family:var(--mono);font-size:.91em}
+.example-table td:nth-child(2){color:var(--teal);font-weight:bold}.example-table td:nth-child(2)::before{content:"结果  "}
+}
+</style>
+</head>
+<body id="top">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="book" viewBox="0 0 36 36"><path d="M3 5Q10 3 17 8V32Q11 27 3 29ZM33 5Q26 3 19 8V32Q25 27 33 29Z" fill="#e45b32"/><path d="M8 11l5 1.5M8 16l5 1.5M23 13l5-1.5M23 18l5-1.5" fill="none" stroke="#fff8ef" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h13"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0110 3a9.1 9.1 0 1010.8 11Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7L9 15M9 5H4v15h15v-5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 4V3H4a1 1 0 0 0-1 1v12h1"/></symbol>
+</defs></svg>
+<a class="skip" href="#contents">跳转到正文</a>
+<header><div class="head">
+<button class="menu round mobile enhanced" id="toggle" aria-controls="index" aria-expanded="false" aria-label="切换目录"><svg aria-hidden="true" class="icon"><use href="#menu"/></svg></button>
+<a href="#top" class="brand"><svg width="32" height="32" aria-hidden="true"><use href="#book"/></svg><b>Effective Java</b><span>学习笔记</span></a>
+<div class="tools">
+<button class="tool enhanced" id="size" title="调整正文字号" aria-label="调整正文字号">Aa</button>
+<button class="round enhanced" id="mode" title="切换明暗模式" aria-pressed="false" aria-label="深色模式"><span class="moon"><svg aria-hidden="true" class="icon"><use href="#moon"/></svg></span><span class="sun"><svg aria-hidden="true" class="icon"><use href="#sun"/></svg></span></button>
+<a class="external" target="_blank" rel="noreferrer" href="https://learning.oreilly.com/library/view/effective-java-3rd/9780134686097/ch2.xhtml#lev1" aria-label="在 O’Reilly 打开本节原文"><b>O’Reilly 原文</b><svg aria-hidden="true" class="icon"><use href="#out"/></svg></a>
+</div></div><div id="track"></div></header>
+<div class="shade" aria-hidden="true"></div>
+<div class="shell">
+<aside id="index" aria-label="学习笔记目录">
+<div class="stat">笔记总集<small id="count">已收录 1 篇</small></div>
+<label class="search enhanced"><svg aria-hidden="true" class="icon"><use href="#find"/></svg><input type="search" aria-label="搜索全部笔记" placeholder="搜索笔记" id="search" autocomplete="off"><kbd>/</kbd></label>
+<div id="hits" hidden aria-live="polite"></div>
+<nav id="catalog" aria-label="按章节浏览">
+<div class="chapter"><span>02</span>创建和销毁对象</div><a class="entry" href="#item-01"><span>01</span>静态工厂方法与构造器</a><ul class="toc"><li><a href="#item-01-core">对象复用</a></li><li><a href="#item-01-design">五个优点与两项代价</a></li><li><a href="#item-01-bid">广告出价练习</a></li><li><a href="#item-01-language">英文精读与日语面试</a></li><li><a href="#item-01-review">自测与答案</a></li></ul>
+</nav>
+<div class="aside-end"><b>Effective Java, 3rd Edition</b>Joshua Bloch</div>
+</aside>
+<main id="contents">
+<article id="item-01">
+<div class="hero"><div><div class="eyebrow">ITEM 01<span>第 2 章　创建和销毁对象</span></div>
+<h1>静态工厂方法与构造器</h1>
+<p class="en" lang="en">Consider static factory methods instead of constructors</p></div>
+<svg class="art" viewBox="0 0 200 166" aria-hidden="true">
+<ellipse cx="106" cy="144" rx="85" ry="10" fill="#949884" opacity=".17"/>
+<g stroke="#26353a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M36 109l87-13 57 16-2 19-95 22-51-21q-9-14 4-23Z" fill="#305757"/>
+<path d="m84 132 94-18q-5 7-1 14l-93 22q-7-6 0-18Z" fill="#fff4d9"/>
+<path d="M34 109l50 20 95-17M42 119l23 9m-24-5 15 6" fill="none" stroke="#b7c9ae" stroke-width="1.4"/>
+<path d="M27 87l98-13 44 18q9 9 0 19l-99 19-44-20Z" fill="#f1cb87"/>
+<path d="m28 90 43 19q-5 7-2 17l-42-18q5-6 1-18Z" fill="#fff8e9"/>
+<path d="m28 87 44 19 96-14M73 108q-5 9 0 19m23-13 44-8" fill="none"/>
+<path d="M52 66l84-8 45 15-1 21-86 13-50-20q-5-14 8-21Z" fill="#e86b43"/>
+<path d="m51 66 43 17 87-10M94 83q-8 10 0 24" fill="none"/>
+<path d="m95 86 84-10q-5 7-1 15l-83 13q-8-9 0-18Z" fill="#fff5e1"/>
+<path d="m103 91 67-9M91 140l77-18" fill="none" stroke="#bfa885" stroke-width="1.2"/>
+<path d="m138 87-4 29-8-7-9 8 5-28Z" fill="#db5436"/>
+<path d="m54 75 5 2m9 3 10 4" stroke="#fff3dc"/>
+<path d="M130 35q31-9 24 11-4 12-25 12l1-6q18-2 18-11-1-5-17 1Z" fill="#fff6e2"/>
+<path d="M72 33q-1 21 10 34 17 10 38 1 13-10 13-35Z" fill="#fffbef"/>
+<ellipse cx="102.5" cy="33" rx="30.5" ry="8.5" fill="#fffbef"/>
+<ellipse cx="102" cy="35" rx="26" ry="5.7" fill="#79402b"/>
+<path d="M94 19C83 9 102 11 95 2m13 19c12-6-7-9 4-17" fill="none" stroke="#c97049"/>
+<path d="m94 49-5 5 6 4m14-10 6 5-5 5m-6-11-5 14" fill="none" stroke="#d5512d"/>
+</g>
+<g fill="#e86b43"><path d="m40 26 2 10 10 3-10 2-2 10-3-10-9-2 9-3Zm130 18 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/><circle cx="22" cy="63" r="2.8"/><circle cx="149" cy="15" r="2.3"/></g></svg>
+</div>
+<p class="lead"><strong>调用方想拿到一个对象，每次都要新建吗？</strong> 静态工厂把这个决定留给类自己。它可以复用已有实例，也可以调用构造器新建一个，甚至按需选择具体实现。</p>
+<section id="item-01-core">
+<h2><em>01</em>从 Boolean.valueOf 看对象复用</h2>
+<p>读下面两行时，先猜猜 <code>a == b</code> 的结果。这里的变量都是 <code>Boolean</code> 对象引用，双等号比较的是它们是否指向同一个对象。</p>
+<div class="code smallcode"><div class="codebar"><span>Java</span><div class="actions"><button class="copy enhanced" aria-label="复制代码"><svg aria-hidden="true" class="icon"><use href="#copy"/></svg><span>复制</span></button></div></div><pre tabindex="0"><code><span class="type">Boolean</span> a = <span class="type">Boolean</span>.valueOf(<span class="kw">true</span>);
+<span class="type">Boolean</span> b = <span class="type">Boolean</span>.valueOf(<span class="kw">true</span>);
+</code></pre></div>
+<details class="peek"><summary>两次调用，拿到的是同一个对象吗？</summary>
+<p>是，结果为 <code>true</code>。基本类型 <code>boolean</code> 只有两个值，<code>Boolean.valueOf</code> 根据传入的值返回已经存在的 <code>Boolean.TRUE</code> 或 <code>Boolean.FALSE</code>。这里的两次调用都返回前者。</p>
+<p>其他工厂方法也可以每次新建。要判断能否依赖同一引用，得看具体 API 的约定。</p></details>
+<p>本节说的<strong>静态工厂方法</strong>，就是供调用方获取实例的静态方法。一个类可以同时提供静态工厂和公开构造器。参数含义清晰、创建方式简单时，直接用构造器也很自然。</p>
+</section>
+<section id="item-01-design">
+<h2><em>02</em>五个优点与两项代价</h2>
+<table class=""><thead><tr><th scope="col">设计选择</th><th scope="col">如何理解书中的例子</th></tr></thead><tbody><tr><td>给创建方式命名</td><td>BigInteger.probablePrime 把“生成一个很可能是素数的整数”写进了方法名。即使参数类型完全相同，也能用不同的方法名区分用途。</td></tr><tr><td>复用已有实例</td><td>Boolean.valueOf 只需在两个常量中选择。复用适合状态能安全共享的对象，方法名本身不保证缓存。</td></tr><tr><td>隐藏具体类型</td><td>Collections.unmodifiableList 声明返回 List。实际返回的可以是实现了这个接口的非公开类，调用方无须知道具体类名。</td></tr><tr><td>按输入选择实现</td><td>书中的 OpenJDK 实现根据枚举常量总数选择 EnumSet 子类。至多 64 个常量时用一个 long，超过 64 个时改用 long 数组。</td></tr><tr><td>允许后续扩展</td><td>JDBC 的 DriverManager.getConnection 返回 Connection。数据库厂商可以在这个 API 发布后再编写驱动。</td></tr></tbody></table>
+<div class="note"><p><strong>用 JDBC 串起四个角色</strong></p><p>数据库厂商实现 <code>Driver</code> 接口，通过 <code>DriverManager.registerDriver</code> 注册驱动。应用调用 <code>DriverManager.getConnection</code>，拿到一个实现了 <code>Connection</code> 接口的对象。业务代码就可以依赖接口，具体驱动留到运行时选择。</p></div>
+<h3>什么时候要保留构造器？</h3>
+<p><strong>需要允许继承时。</strong> 若所有构造器都声明为 <code>private</code>，普通外部子类就无法调用父类构造器。决定继承能力的是构造器的可见性，静态工厂本身没有这个限制。</p>
+<p><strong>需要让创建入口一眼可见时。</strong> 工厂方法容易混在一大堆静态方法里。采用大家熟悉的方法名，并在类文档里专门列出创建入口，可以降低查找成本。</p>
+<details class="peek"><summary>看到 from、of、getInstance，能推断出什么？</summary>
+<p><code>from</code> 常用来转换一个已有值，<code>of</code> 常把多项输入组合成一个对象，<code>valueOf</code> 也常表示值转换。</p>
+<p><code>getInstance</code> 通常允许复用实例，<code>newInstance</code> 和 <code>create</code> 通常表示新建。工厂放在别的类里时，可把返回类型写进方法名，例如 <code>Files.newBufferedReader</code>。命名是约定，具体行为仍以文档为准。</p></details>
+</section>
+<section id="item-01-bid">
+<h2><em>03</em>实战练习：广告出价的单位</h2>
+<p>假设广告主填写整数日元，报表接口使用微日元，1 日元等于 1,000,000 微日元。评审代码时，只看到 <code>new Bid(3)</code>，你能判断这笔出价是多少吗？</p>
+<p>即使形参分别叫 yen 和 micros，<code>Bid(long yen)</code> 和 <code>Bid(long micros)</code> 的签名依然相同，无法同时声明。把单位写进工厂方法名，读代码的人就能直接分清两种输入。</p>
+<div class="sim enhanced">
+<label for="amount"><strong>同一个数字，换个单位试试</strong></label>
+<div class="controls"><input type="text" inputmode="numeric" value="3" id="amount" maxlength="36" aria-label="整数出价"><select id="unit" aria-label="出价单位"><option value="Yen">日元</option><option value="Micros">微日元</option></select><button id="reset">重置</button></div>
+<output id="result" for="amount unit" aria-live="polite"></output>
+</div>
+<h3>两种输入共用一套校验</h3>
+<div class="code "><div class="codebar"><span>Bid.java　核心代码</span><div class="actions"><button class="copy enhanced" aria-label="复制代码"><svg aria-hidden="true" class="icon"><use href="#copy"/></svg><span>复制</span></button></div></div><pre tabindex="0"><code><span class="kw">public</span> <span class="kw">final</span> <span class="kw">class</span> <span class="type">Bid</span> {
+    <span class="kw">private</span> <span class="kw">final</span> <span class="kw">long</span> micros;
+
+    <span class="kw">private</span> <span class="type">Bid</span>(<span class="kw">long</span> micros) {
+        <span class="kw">if</span> (micros &lt; <span class="num">0</span>) <span class="kw">throw</span> <span class="kw">new</span> <span class="type">IllegalArgumentException</span>(<span class="str">&quot;</span><span class="str">Negative bid</span><span class="str">&quot;</span>);
+        <span class="kw">this</span>.micros = micros;
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="type">Bid</span> <span class="fn">ofYen</span>(<span class="kw">long</span> yen) {
+        <span class="kw">return</span> ofMicros(<span class="type">Math</span>.multiplyExact(yen, <span class="num">1_000_000L</span>));
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="type">Bid</span> <span class="fn">ofMicros</span>(<span class="kw">long</span> micros) {
+        <span class="kw">return</span> <span class="kw">new</span> <span class="type">Bid</span>(micros);
+    }
+
+    <span class="kw">public</span> <span class="kw">long</span> <span class="fn">micros</span>() { <span class="kw">return</span> micros; }
+}
+</code></pre></div>
+<p><code>ofYen(3)</code> 调用 <code>multiplyExact</code> 把日元换算成微日元。乘法溢出时，它会抛出 <code>ArithmeticException</code>。换算成功后，结果传给 <code>ofMicros</code>。两个入口都经过同一个私有构造器，由它检查金额是否为负。</p>
+<h3>金额相同，引用也相同吗？</h3>
+<table class="example-table"><thead><tr><th scope="col">表达式</th><th scope="col">结果</th><th scope="col">原因</th></tr></thead><tbody><tr><td>Bid.ofYen(3).micros()</td><td>3,000,000</td><td>先换算，再存储。</td></tr><tr><td>Bid.ofMicros(3).micros()</td><td>3</td><td>直接使用输入值。</td></tr><tr><td>Bid.ofYen(3) == Bid.ofMicros(3_000_000)</td><td>false</td><td>这份实现会新建两次，金额相同，引用不同。</td></tr></tbody></table>
+<p>示例里的 <code>ofMicros</code> 每次都执行 <code>new Bid(...)</code>。比较出价时，应先统一单位，再比较数值。练习类没有重写 <code>equals</code>，直接调用它也只会比较对象身份。</p>
+<details class="src"><summary>完整源码与 7 项自测</summary>
+<p>下载并保存为 <code>Bid.java</code>，在文件所在目录运行 <code>java Bid.java</code>。需要 JDK 11 或更新版本。进阶练习是让零出价始终复用一个实例。</p>
+<div class="code "><div class="codebar"><span>Bid.java</span><div class="actions"><a href="data:text/plain;charset=utf-8;base64,LyoqCiAqIEVmZmVjdGl2ZSBKYXZhIOesrCAyIOeroCBJdGVtIDEg55qE54us56uL57uD5Lmg77yI5Y6f5Yib56S65L6L77yJ44CCCiAqIOWcqCBKREsgMTEg5oiW5pu06auY54mI5pys5Lit6L+Q6KGMIGphdmEgQmlkLmphdmEg5Y2z5Y+v44CC5peg6ZyA5ZCv55So5pat6KiA44CCCiAqIOe7g+S5oOe6puWumiAxIOaXpeWFgyA9IDFfMDAwXzAwMCDlvq7ml6XlhYPjgILov5nph4zku4XlpITnkIbmlbTmlbDph5Hpop3jgIIKICovCnB1YmxpYyBmaW5hbCBjbGFzcyBCaWQgewogICAgcHJpdmF0ZSBmaW5hbCBsb25nIG1pY3JvczsKCiAgICBwcml2YXRlIEJpZChsb25nIG1pY3JvcykgewogICAgICAgIGlmIChtaWNyb3MgPCAwKSB0aHJvdyBuZXcgSWxsZWdhbEFyZ3VtZW50RXhjZXB0aW9uKCJOZWdhdGl2ZSBiaWQiKTsKICAgICAgICB0aGlzLm1pY3JvcyA9IG1pY3JvczsKICAgIH0KCiAgICBwdWJsaWMgc3RhdGljIEJpZCBvZlllbihsb25nIHllbikgewogICAgICAgIHJldHVybiBvZk1pY3JvcyhNYXRoLm11bHRpcGx5RXhhY3QoeWVuLCAxXzAwMF8wMDBMKSk7CiAgICB9CgogICAgcHVibGljIHN0YXRpYyBCaWQgb2ZNaWNyb3MobG9uZyBtaWNyb3MpIHsKICAgICAgICByZXR1cm4gbmV3IEJpZChtaWNyb3MpOwogICAgfQoKICAgIHB1YmxpYyBsb25nIG1pY3JvcygpIHsgcmV0dXJuIG1pY3JvczsgfQoKICAgIC8vIOe7g+S5oOeUqOeahOeugOWNleagoemqjO+8jOe7k+aenOS4jumihOacn+S4jeespuaXtuS7pemdnumbtueKtuaAgemAgOWHuuOAggogICAgcHJpdmF0ZSBzdGF0aWMgdm9pZCBjaGVjayhib29sZWFuIHBhc3NlZCwgU3RyaW5nIGxhYmVsKSB7CiAgICAgICAgaWYgKCFwYXNzZWQpIHRocm93IG5ldyBBc3NlcnRpb25FcnJvcihsYWJlbCk7CiAgICAgICAgU3lzdGVtLm91dC5wcmludGxuKCJQQVNTICAiICsgbGFiZWwpOwogICAgfQoKICAgIHB1YmxpYyBzdGF0aWMgdm9pZCBtYWluKFN0cmluZ1tdIGFyZ3MpIHsKICAgICAgICBCaWQgYSA9IEJpZC5vZlllbigzKTsKICAgICAgICBCaWQgYiA9IEJpZC5vZk1pY3JvcygzXzAwMF8wMDApOwogICAgICAgIGNoZWNrKGEubWljcm9zKCkgPT0gYi5taWNyb3MoKSwgIjMgeWVuID0gMywwMDAsMDAwIG1pY3JvLXllbiIpOwogICAgICAgIGNoZWNrKGEgIT0gYiwgIlRoZSBjdXJyZW50IGltcGxlbWVudGF0aW9uIGFsbG9jYXRlcyB0d28gb2JqZWN0cyIpOwogICAgICAgIGNoZWNrKEJpZC5vZk1pY3JvcygzKS5taWNyb3MoKSA9PSAzLCAiMyBtaWNyby15ZW4gc3RheXMgMyBtaWNyby15ZW4iKTsKICAgICAgICBjaGVjayhCaWQub2ZZZW4oMCkubWljcm9zKCkgPT0gMCwgIlplcm8gaXMgYWNjZXB0ZWQiKTsKCiAgICAgICAgdHJ5IHsKICAgICAgICAgICAgQmlkLm9mTWljcm9zKC0xKTsKICAgICAgICAgICAgdGhyb3cgbmV3IEFzc2VydGlvbkVycm9yKCJOZWdhdGl2ZSBiaWQgYWNjZXB0ZWQiKTsKICAgICAgICB9IGNhdGNoIChJbGxlZ2FsQXJndW1lbnRFeGNlcHRpb24gZXhwZWN0ZWQpIHsKICAgICAgICAgICAgU3lzdGVtLm91dC5wcmludGxuKCJQQVNTICBOZWdhdGl2ZSBiaWQgcmVqZWN0ZWQiKTsKICAgICAgICB9CgogICAgICAgIHRyeSB7CiAgICAgICAgICAgIEJpZC5vZlllbihMb25nLk1BWF9WQUxVRSk7CiAgICAgICAgICAgIHRocm93IG5ldyBBc3NlcnRpb25FcnJvcigiT3ZlcmZsb3cgd2FzIG5vdCBkZXRlY3RlZCIpOwogICAgICAgIH0gY2F0Y2ggKEFyaXRobWV0aWNFeGNlcHRpb24gZXhwZWN0ZWQpIHsKICAgICAgICAgICAgU3lzdGVtLm91dC5wcmludGxuKCJQQVNTICBPdmVyZmxvdyBkZXRlY3RlZCIpOwogICAgICAgIH0KCiAgICAgICAgQm9vbGVhbiB4ID0gQm9vbGVhbi52YWx1ZU9mKHRydWUpOwogICAgICAgIEJvb2xlYW4geSA9IEJvb2xlYW4udmFsdWVPZih0cnVlKTsKICAgICAgICBjaGVjayh4ID09IHksICJCb29sZWFuLnZhbHVlT2YodHJ1ZSkgcmV1c2VzIEJvb2xlYW4uVFJVRSIpOwogICAgICAgIC8vIOi/m+mYtue7g+S5oO+8muWPquS4uumHkeminSAwIOWkjeeUqOS4gOS4quWunuS+i++8jOeEtuWQjuavlOi+g+S4pOasoSBvZlllbigwKSDnmoTnu5PmnpzjgIIKICAgICAgICAvLyDlvJXnlKjmr5TovoPlnKjov5nph4znlKjkuo7op4Llr5/lrp7kvovmmK/lkKblpI3nlKjjgILkuJrliqHku6PnoIHor7fmjInmmI7noa7nmoTph5Hpop3or63kuYnmr5TovoPjgIIKICAgIH0KfQo=" download="Bid.java">下载源码</a><button class="copy enhanced" aria-label="复制代码"><svg aria-hidden="true" class="icon"><use href="#copy"/></svg><span>复制</span></button></div></div><pre tabindex="0"><code><span class="comm">/**
+ * Effective Java 第 2 章 Item 1 的独立练习（原创示例）。
+ * 在 JDK 11 或更高版本中运行 java Bid.java 即可。无需启用断言。
+ * 练习约定 1 日元 = 1_000_000 微日元。这里仅处理整数金额。
+ */</span>
+<span class="kw">public</span> <span class="kw">final</span> <span class="kw">class</span> <span class="type">Bid</span> {
+    <span class="kw">private</span> <span class="kw">final</span> <span class="kw">long</span> micros;
+
+    <span class="kw">private</span> <span class="type">Bid</span>(<span class="kw">long</span> micros) {
+        <span class="kw">if</span> (micros &lt; <span class="num">0</span>) <span class="kw">throw</span> <span class="kw">new</span> <span class="type">IllegalArgumentException</span>(<span class="str">&quot;</span><span class="str">Negative bid</span><span class="str">&quot;</span>);
+        <span class="kw">this</span>.micros = micros;
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="type">Bid</span> <span class="fn">ofYen</span>(<span class="kw">long</span> yen) {
+        <span class="kw">return</span> ofMicros(<span class="type">Math</span>.multiplyExact(yen, <span class="num">1_000_000L</span>));
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="type">Bid</span> <span class="fn">ofMicros</span>(<span class="kw">long</span> micros) {
+        <span class="kw">return</span> <span class="kw">new</span> <span class="type">Bid</span>(micros);
+    }
+
+    <span class="kw">public</span> <span class="kw">long</span> <span class="fn">micros</span>() { <span class="kw">return</span> micros; }
+
+    <span class="comm">// 练习用的简单校验，结果与预期不符时以非零状态退出。</span>
+    <span class="kw">private</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">check</span>(<span class="kw">boolean</span> passed, <span class="type">String</span> label) {
+        <span class="kw">if</span> (!passed) <span class="kw">throw</span> <span class="kw">new</span> AssertionError(label);
+        <span class="type">System</span>.out.println(<span class="str">&quot;</span><span class="str">PASS  </span><span class="str">&quot;</span> + label);
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="type">Bid</span> a = <span class="type">Bid</span>.ofYen(<span class="num">3</span>);
+        <span class="type">Bid</span> b = <span class="type">Bid</span>.ofMicros(<span class="num">3_000_000</span>);
+        check(a.micros() == b.micros(), <span class="str">&quot;</span><span class="str">3 yen = 3,000,000 micro-yen</span><span class="str">&quot;</span>);
+        check(a != b, <span class="str">&quot;</span><span class="str">The current implementation allocates two objects</span><span class="str">&quot;</span>);
+        check(<span class="type">Bid</span>.ofMicros(<span class="num">3</span>).micros() == <span class="num">3</span>, <span class="str">&quot;</span><span class="str">3 micro-yen stays 3 micro-yen</span><span class="str">&quot;</span>);
+        check(<span class="type">Bid</span>.ofYen(<span class="num">0</span>).micros() == <span class="num">0</span>, <span class="str">&quot;</span><span class="str">Zero is accepted</span><span class="str">&quot;</span>);
+
+        <span class="kw">try</span> {
+            <span class="type">Bid</span>.ofMicros(-<span class="num">1</span>);
+            <span class="kw">throw</span> <span class="kw">new</span> AssertionError(<span class="str">&quot;</span><span class="str">Negative bid accepted</span><span class="str">&quot;</span>);
+        } <span class="kw">catch</span> (<span class="type">IllegalArgumentException</span> expected) {
+            <span class="type">System</span>.out.println(<span class="str">&quot;</span><span class="str">PASS  Negative bid rejected</span><span class="str">&quot;</span>);
+        }
+
+        <span class="kw">try</span> {
+            <span class="type">Bid</span>.ofYen(Long.MAX_VALUE);
+            <span class="kw">throw</span> <span class="kw">new</span> AssertionError(<span class="str">&quot;</span><span class="str">Overflow was not detected</span><span class="str">&quot;</span>);
+        } <span class="kw">catch</span> (<span class="type">ArithmeticException</span> expected) {
+            <span class="type">System</span>.out.println(<span class="str">&quot;</span><span class="str">PASS  Overflow detected</span><span class="str">&quot;</span>);
+        }
+
+        <span class="type">Boolean</span> x = <span class="type">Boolean</span>.valueOf(<span class="kw">true</span>);
+        <span class="type">Boolean</span> y = <span class="type">Boolean</span>.valueOf(<span class="kw">true</span>);
+        check(x == y, <span class="str">&quot;</span><span class="str">Boolean.valueOf(true) reuses Boolean.TRUE</span><span class="str">&quot;</span>);
+        <span class="comm">// 进阶练习：只为金额 0 复用一个实例，然后比较两次 ofYen(0) 的结果。</span>
+        <span class="comm">// 引用比较在这里用于观察实例是否复用。业务代码请按明确的金额语义比较。</span>
+    }
+}
+</code></pre></div>
+</details>
+</section>
+<section id="item-01-language">
+<h2><em>04</em>英文精读与日语面试</h2>
+<h3>开头第一句里的 client 是谁？</h3>
+<p>先找主干 <i lang="en">The traditional way … is to provide …</i>，意思是“传统做法是提供……”。再补回目的，整句的意思就是“为了让调用方取得实例，类通常会提供公开构造器”。这里的 <i lang="en">client</i> 指调用 API 的代码，也可能是同一项目中的另一个类。</p>
+<table class="word"><thead><tr><th scope="col">原文短语</th><th scope="col">放回本节怎么理解</th></tr></thead><tbody><tr><td>obtain an instance</td><td>取得实例。这个动词没有承诺一定创建新对象。</td></tr><tr><td>boxed primitive</td><td>基本类型对应的包装类，如 boolean 对应的 Boolean。</td></tr><tr><td>in and of themselves</td><td>仅凭它们本身。这里指仅看参数能否判断返回的对象。</td></tr><tr><td>are not required to</td><td>没有义务这样做。允许每次新建，也允许复用。</td></tr><tr><td>a blessing in disguise</td><td>看似缺点却有好处。继承受限可能促使开发者考虑组合。</td></tr></tbody></table>
+<h3>用三句话复述出价示例</h3>
+<p lang="en" class="quote">A static factory can explain what an argument means. Bid.ofYen makes the unit clear. The caller can read the code without looking up the constructor.</p>
+<h3>日语面试练习</h3>
+<p lang="ja">静的ファクトリメソッドを使うメリットは何ですか。</p>
+<details class="peek"><summary>查看回答示例</summary>
+<p lang="ja">生成の意図をメソッド名で表せます。例えば広告の入札額なら、ofYen と ofMicros を使い分けることで、呼び出し側で金額の単位が分かります。また、必要に応じて既存のインスタンスを再利用できます。</p></details>
+</section>
+<section id="item-01-review">
+<h2><em>05</em>合上书，试着回答</h2>
+<p class="small">先试着说出理由，再点开问题核对答案。</p>
+<div class="quiz">
+<details><summary><span>01</span>枚举声明了 65 个常量，集合里一个都没放。书里的 OpenJDK 实现会选哪种 EnumSet？</summary><p>会选 <code>JumboEnumSet</code>。判断依据是枚举类型一共声明了多少个常量。即使当前集合为空，也要能表示所有可能加入的值。若类型只声明了 64 个常量，<code>RegularEnumSet</code> 的一个 long 就够了。</p></details>
+<details><summary><span>02</span>静态工厂方法和 GoF 的 Factory Method 模式有什么区别？</summary><p>这里的静态工厂通过类名直接调用，选择实例的逻辑可以写在静态方法里。经典的 Factory Method 模式通过子类重写实例方法来决定创建哪种产品。</p></details>
+<details><summary><span>03</span>让金额为零的出价复用同一实例，调用方要改多少行？</summary><p>如果 API 没有承诺每次都新建对象，调用方也只依赖金额值，就可以一行都不改。在 <code>Bid</code> 中保存一个不可变的零值实例，让 <code>ofMicros(0)</code> 返回它。因为 <code>ofYen</code> 也调用这个方法，两个入口都会生效。</p></details>
+</div>
+</section>
+</article>
+
+<footer class="foot"><a href="#top">↑ 返回顶部</a><span>Effective Java　第三版</span></footer>
+</main></div>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s)), root=document.documentElement;
+root.classList.add('js');
+const prefs={get(k){try{return localStorage.getItem('ej-notes-'+k)}catch(e){}},set(k,v){try{localStorage.setItem('ej-notes-'+k,v)}catch(e){}}};
+function theme(dark){root.classList.toggle('dark',dark);$('#mode').setAttribute('aria-pressed',String(dark))}
+theme(prefs.get('dark')==='1');
+$('#mode').onclick=()=>{let d=!root.classList.contains('dark');theme(d);prefs.set('dark',d?'1':'0')};
+let fs=Number(prefs.get('font'))||0;
+function setFont(){if(!fs)root.style.removeProperty('--body');else root.style.setProperty('--body',fs===1?'19px':'21px');$('#size').title=['默认字号，点击放大','大号，点击继续放大','特大号，点击恢复默认'][fs]}
+setFont();$('#size').onclick=()=>{fs=(fs+1)%3;setFont();prefs.set('font',fs)};
+const sidebar=$('#index'), input=$('#search'),hits=$('#hits'),catalog=$('#catalog');
+function menu(isOpen){document.body.classList.toggle('show',isOpen);$('#toggle').setAttribute('aria-expanded',String(isOpen))}
+$('#toggle').onclick=()=>menu(!document.body.classList.contains('show'));
+$('.shade').onclick=()=>menu(false);
+sidebar.addEventListener('click',e=>{if(e.target.closest('a')){menu(false);input.blur()}});
+const clean=s=>s.toLowerCase().replace(/\s+/g,'');
+const sections=all('article section'), entries=all('article');
+const items=entries.concat(sections).map(el=>{
+ let isItem=el.tagName==='ARTICLE',a=el.closest('article'),title=a.querySelector('h1').textContent;
+ return {id:el.id,subtitle:isItem?'全文':title, title:isItem?title:el.querySelector('h2').textContent.slice(2),raw:clean(isItem?a.querySelector('.hero').textContent+a.querySelector('.lead').textContent:el.textContent)}
+});
+function search(){
+ const q=clean(input.value);hits.textContent='';catalog.hidden=!!q;hits.hidden=!q;if(!q)return;
+ items.filter(x=>x.raw.includes(q)).forEach(x=>{const a=document.createElement('a');a.href='#'+x.id;const small=document.createElement('small');small.textContent=x.subtitle;a.append(small,document.createTextNode(x.title));hits.append(a)});
+ if(!hits.children.length)hits.textContent='没有匹配的笔记';
+}
+input.oninput=search;
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){input.value='';search();input.blur();menu(false)}
+ if(e.key==='Enter'&&e.target===input&&hits.querySelector('a')){e.preventDefault();hits.querySelector('a').click()}
+ if(e.key==='/'&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();if(innerWidth<=900)menu(true);input.focus();input.select()}
+});
+const links=all('.toc a');
+function mark(){
+ const view=document.documentElement,range=view.scrollHeight-innerHeight;
+ $('#track').style.width=Math.max(0,Math.min(100,scrollY*100/Math.max(range,1)))+'%';
+ let at=sections[0];for(const s of sections){if(s.getBoundingClientRect().top<135)at=s}
+ if(range-scrollY<3)at=sections[sections.length-1];
+ links.forEach(l=>{let on=l.hash==='#'+at.id;l.classList.toggle('on',on);if(on)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current')});
+}
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);addEventListener('load',mark);
+all('details').forEach(d=>d.addEventListener('toggle',mark));mark();
+all('.copy').forEach(b=>b.addEventListener('click',async()=>{
+ const c=b.closest('.code').querySelector('code');let success=false;
+ try{await navigator.clipboard.writeText(c.textContent);success=true}catch(e){
+  const range=document.createRange();range.selectNodeContents(c);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);
+  try{success=document.execCommand('copy')}catch(err){}if(success)sel.removeAllRanges()
+ }
+ const caption=b.querySelector('span');caption.textContent=success?'已复制':'请手动复制';setTimeout(()=>caption.textContent='复制',2000);
+}));
+const amount=$('#amount'),unit=$('#unit'),res=$('#result');
+function calc(){
+ let v=amount.value.trim();
+ res.className='bad';
+ if(!/^-?\d+$/.test(v)){res.textContent='请输入整数，例如 3。';return}
+ const n=BigInt(v),m=unit.value==='Yen'?n*1000000n:n;
+ if(n>9223372036854775807n||n< -9223372036854775808n){res.textContent='输入值超出了 Java long 的范围。';return}
+ if(m>9223372036854775807n||m< -9223372036854775808n){res.textContent='ArithmeticException · 日元换算为微日元时溢出。';return}
+ if(n<0n){res.textContent='IllegalArgumentException · 出价不能为负。';return}
+ const code=document.createElement('code'),val=document.createElement('strong');
+ code.textContent='Bid.of'+unit.value+'('+n.toString()+(n>2147483647n?'L':'')+')';val.textContent=m.toLocaleString('en-US');
+ res.className='';res.textContent='';res.append(code,'  存储为  ',val,' 微日元。');
+}
+amount.oninput=calc;unit.onchange=calc;$('#reset').onclick=()=>{amount.value='3';unit.value='Yen';calc()};calc();
+let before=[];addEventListener('beforeprint',()=>{before=all('details:not([open]):not(.src)');before.forEach(d=>d.open=true)});addEventListener('afterprint',()=>before.forEach(d=>d.open=false));
+})();
+
+</script>
+</body></html>
