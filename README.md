@@ -9,15 +9,25 @@
 ### 第 2 章　创建和销毁对象
 
 - [Item 1　静态工厂方法与构造器](https://chenruiyan.github.io/effective-java-notes/#item-01)　[广告出价示例](examples/Bid.java)
+- [Item 2　Builder 与多参数构造](https://chenruiyan.github.io/effective-java-notes/#item-02)　[投放计划](examples/Campaign.java)
+- [Item 3　单例与枚举](https://chenruiyan.github.io/effective-java-notes/#item-03)　[精确匹配规则](examples/ExactMatch.java)
+- [Item 4　让工具类无法实例化](https://chenruiyan.github.io/effective-java-notes/#item-04)　[广告代码规范化](examples/AdCodes.java)
+- [Item 5　用依赖注入替换写死的资源](https://chenruiyan.github.io/effective-java-notes/#item-05)　[地区词表审核](examples/AdReview.java)
+- [Item 6　避免创建不必要的对象](https://chenruiyan.github.io/effective-java-notes/#item-06)　[批量校验素材编号](examples/CreativeIds.java)
 
 ## 离线阅读与练习
 
 用浏览器直接打开 `docs/index.html`。按 `/` 搜索笔记，点击自测题展开答案。页面内嵌了样式、脚本和示例源码。
 
-安装 JDK 11 或更高版本后，在仓库根目录运行以下命令，检查金额换算、实例复用和边界条件。
+安装 JDK 11 或更高版本后，在仓库根目录运行以下命令，逐篇验证示例输出和边界条件。
 
 ```sh
 java examples/Bid.java
+java examples/Campaign.java
+java examples/ExactMatch.java
+java examples/AdCodes.java
+java examples/AdReview.java
+java examples/CreativeIds.java
 ```
 
 ## 更新笔记

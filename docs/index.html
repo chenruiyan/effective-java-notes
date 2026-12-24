@@ -139,6 +139,38 @@ h2 em{margin-right:12px}
 .example-table td{border:0;padding:1px 0}.example-table td:first-child{width:100%;font-family:var(--mono);font-size:.91em}
 .example-table td:nth-child(2){color:var(--teal);font-weight:bold}.example-table td:nth-child(2)::before{content:"结果  "}
 }
+.entry{margin:5px 0;color:var(--text);background:none;font-weight:500}
+.entry span{color:var(--muted)}
+.entry[aria-current],.entry:hover{color:var(--accent);background:var(--blush);font-weight:650}
+.entry[aria-current] span{color:inherit}
+.toc{margin:6px 0 16px 18px}
+.toc a{padding:5px 12px;font-size:13.5px}
+aside{padding-top:30px}
+.search{margin-bottom:21px}
+.hero>div{min-width:0;flex:1}
+h1{font-size:clamp(30px,2.85vw,40px);text-wrap:balance}
+article .en{font-size:19px}
+article .art{width:20%;margin-left:10px}
+.article-links{display:flex;justify-content:space-between;gap:14px;margin:36px 0 12px;font-size:15px}
+.article-links a{padding:13px 16px;border:1px solid var(--line);border-radius:9px;max-width:49%;flex:1;color:var(--ink);font-weight:600}
+.article-links a:hover{border-color:var(--accent);color:var(--accent)}
+.article-links small{display:block;color:var(--accent);font:13px/1.8 var(--mono);font-weight:500}
+.article-links a:last-child.next{margin-left:auto;text-align:right}
+.challenge{margin:22px 0;border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--panel)}
+.challenge .mini{margin-bottom:7px}
+.challenge button{display:flex;text-align:left;align-items:baseline;line-height:1.65;width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:7px;background:var(--paper);margin-top:10px;font-size:.94em}
+.challenge button span{font:600 14px var(--mono);margin-right:14px;color:var(--muted)}
+.challenge button[aria-pressed=true]{border-color:var(--accent);background:var(--blush)}
+.challenge button[data-ok="1"][aria-pressed=true]{border-color:var(--teal);background:var(--ice)}
+.challenge output{display:block;font-size:.94em;line-height:1.75}
+.challenge output:not(:empty){margin-top:14px}.right{color:var(--teal)}.retry{color:var(--accent)}
+.demo-run{margin-top:20px;font-size:.93em}
+pre.resultlines{padding:12px 15px;margin:8px 0 12px;background:var(--ice);color:var(--teal);border-radius:6px;line-height:1.7}
+html:not(.js) .challenge{display:none}
+html:not(.js) .entry{font-weight:bold}
+@media(max-width:620px){h1{font-size:clamp(23px,6.4vw,31px)}article .en{font-size:17px}.article-links a{padding:11px 9px;font-size:14px}.challenge{padding:15px}.entry{margin:2px 0}.codebar>span{font-size:12px}.challenge button{padding:9px 10px}}
+@media print{.article-links,.challenge{display:none}}
+@media(max-width:620px){pre code{white-space:pre-wrap;overflow-wrap:anywhere}pre{overflow-wrap:anywhere}.codebar{flex-wrap:wrap;row-gap:8px}.codebar .actions{margin-left:auto}.src .codebar{padding:9px 7px}.src .actions{gap:9px}}
 </style>
 </head>
 <body id="top">
@@ -154,7 +186,7 @@ h2 em{margin-right:12px}
 <a class="skip" href="#contents">跳转到正文</a>
 <header><div class="head">
 <button class="menu round mobile enhanced" id="toggle" aria-controls="index" aria-expanded="false" aria-label="切换目录"><svg aria-hidden="true" class="icon"><use href="#menu"/></svg></button>
-<a href="#top" class="brand"><svg width="32" height="32" aria-hidden="true"><use href="#book"/></svg><b>Effective Java</b><span>学习笔记</span></a>
+<a href="#item-01" class="brand"><svg width="32" height="32" aria-hidden="true"><use href="#book"/></svg><b>Effective Java</b><span>学习笔记</span></a>
 <div class="tools">
 <button class="tool enhanced" id="size" title="调整正文字号" aria-label="调整正文字号">Aa</button>
 <button class="round enhanced" id="mode" title="切换明暗模式" aria-pressed="false" aria-label="深色模式"><span class="moon"><svg aria-hidden="true" class="icon"><use href="#moon"/></svg></span><span class="sun"><svg aria-hidden="true" class="icon"><use href="#sun"/></svg></span></button>
@@ -163,16 +195,21 @@ h2 em{margin-right:12px}
 <div class="shade" aria-hidden="true"></div>
 <div class="shell">
 <aside id="index" aria-label="学习笔记目录">
-<div class="stat">笔记总集<small id="count">已收录 1 篇</small></div>
+<div class="stat">笔记总集<small id="count">已收录 6 篇</small></div>
 <label class="search enhanced"><svg aria-hidden="true" class="icon"><use href="#find"/></svg><input type="search" aria-label="搜索全部笔记" placeholder="搜索笔记" id="search" autocomplete="off"><kbd>/</kbd></label>
 <div id="hits" hidden aria-live="polite"></div>
 <nav id="catalog" aria-label="按章节浏览">
-<div class="chapter"><span>02</span>创建和销毁对象</div><a class="entry" href="#item-01"><span>01</span>静态工厂方法与构造器</a><ul class="toc"><li><a href="#item-01-core">对象复用</a></li><li><a href="#item-01-design">五个优点与两项代价</a></li><li><a href="#item-01-bid">广告出价练习</a></li><li><a href="#item-01-language">英文精读与日语面试</a></li><li><a href="#item-01-review">自测与答案</a></li></ul>
+<div class="chapter"><span>02</span>创建和销毁对象</div><a class="entry" aria-current="page" href="#item-01"><span>01</span>静态工厂方法与构造器</a><ul class="toc"><li><a href="#item-01-core">对象复用</a></li><li><a href="#item-01-design">五个优点与两项代价</a></li><li><a href="#item-01-bid">广告出价练习</a></li><li><a href="#item-01-language">英文精读与日语面试</a></li><li><a href="#item-01-review">自测与答案</a></li></ul>
+<a class="entry" href="#item-02"><span>02</span>Builder 与多参数构造</a><ul class="toc"><li><a href="#item-02-core">参数越多，调用点越容易出错</a></li><li><a href="#item-02-design">三种创建方式怎么选</a></li><li><a href="#item-02-practice">复用 Builder 会改掉旧计划吗？</a></li><li><a href="#item-02-language">英文精读与日语面试</a></li><li><a href="#item-02-review">自测与答案</a></li></ul>
+<a class="entry" href="#item-03"><span>03</span>单例与枚举</a><ul class="toc"><li><a href="#item-03-core">唯一实例与可替换的规则</a></li><li><a href="#item-03-design">三种实现的取舍</a></li><li><a href="#item-03-practice">一次匹配，两条规则</a></li><li><a href="#item-03-language">英文精读与日语面试</a></li><li><a href="#item-03-review">自测与答案</a></li></ul>
+<a class="entry" href="#item-04"><span>04</span>让工具类无法实例化</a><ul class="toc"><li><a href="#item-04-core">一个意外暴露的构造器</a></li><li><a href="#item-04-design">零个实例和一个实例</a></li><li><a href="#item-04-practice">谁还能调用私有构造器？</a></li><li><a href="#item-04-language">英文精读与日语面试</a></li><li><a href="#item-04-review">自测与答案</a></li></ul>
+<a class="entry" href="#item-05"><span>05</span>用依赖注入替换写死的资源</a><ul class="toc"><li><a href="#item-05-core">从拼写检查器到文案审核</a></li><li><a href="#item-05-design">传入资源，还是传入工厂？</a></li><li><a href="#item-05-practice">两份地区词表，一个测试替身</a></li><li><a href="#item-05-language">英文精读与日语面试</a></li><li><a href="#item-05-review">自测与答案</a></li></ul>
+<a class="entry" href="#item-06"><span>06</span>避免创建不必要的对象</a><ul class="toc"><li><a href="#item-06-core">一行 matches 隐藏了什么？</a></li><li><a href="#item-06-design">哪些对象值得复用？</a></li><li><a href="#item-06-practice">统计编译次数，别猜性能倍数</a></li><li><a href="#item-06-language">英文精读与日语面试</a></li><li><a href="#item-06-review">自测与答案</a></li></ul>
 </nav>
 <div class="aside-end"><b>Effective Java, 3rd Edition</b>Joshua Bloch</div>
 </aside>
 <main id="contents">
-<article id="item-01">
+<article id="item-01" data-source="https://learning.oreilly.com/library/view/effective-java-3rd/9780134686097/ch2.xhtml#lev1">
 <div class="hero"><div><div class="eyebrow">ITEM 01<span>第 2 章　创建和销毁对象</span></div>
 <h1>静态工厂方法与构造器</h1>
 <p class="en" lang="en">Consider static factory methods instead of constructors</p></div>
@@ -340,8 +377,580 @@ h2 em{margin-right:12px}
 <details><summary><span>03</span>让金额为零的出价复用同一实例，调用方要改多少行？</summary><p>如果 API 没有承诺每次都新建对象，调用方也只依赖金额值，就可以一行都不改。在 <code>Bid</code> 中保存一个不可变的零值实例，让 <code>ofMicros(0)</code> 返回它。因为 <code>ofYen</code> 也调用这个方法，两个入口都会生效。</p></details>
 </div>
 </section>
-</article>
+<nav class="article-links" aria-label="相邻笔记"><a class="next" href="#item-02"><small>ITEM 02 →</small>Builder 与多参数构造</a></nav></article>
 
+
+<article id="item-02" data-source="https://learning.oreilly.com/library/view/effective-java-3rd/9780134686097/ch2.xhtml#lev2">
+<div class="hero"><div><div class="eyebrow">ITEM 02<span>第 2 章　创建和销毁对象</span></div>
+<h1>Builder 与多参数构造</h1><p class="en" lang="en">Consider a builder when faced with many constructor parameters</p></div>
+<svg class="art" viewBox="0 0 200 166" aria-hidden="true">
+<ellipse cx="106" cy="144" rx="85" ry="10" fill="#949884" opacity=".17"/>
+<g stroke="#26353a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M36 109l87-13 57 16-2 19-95 22-51-21q-9-14 4-23Z" fill="#305757"/>
+<path d="m84 132 94-18q-5 7-1 14l-93 22q-7-6 0-18Z" fill="#fff4d9"/>
+<path d="M34 109l50 20 95-17M42 119l23 9m-24-5 15 6" fill="none" stroke="#b7c9ae" stroke-width="1.4"/>
+<path d="M27 87l98-13 44 18q9 9 0 19l-99 19-44-20Z" fill="#f1cb87"/>
+<path d="m28 90 43 19q-5 7-2 17l-42-18q5-6 1-18Z" fill="#fff8e9"/>
+<path d="m28 87 44 19 96-14M73 108q-5 9 0 19m23-13 44-8" fill="none"/>
+<path d="M52 66l84-8 45 15-1 21-86 13-50-20q-5-14 8-21Z" fill="#e86b43"/>
+<path d="m51 66 43 17 87-10M94 83q-8 10 0 24" fill="none"/>
+<path d="m95 86 84-10q-5 7-1 15l-83 13q-8-9 0-18Z" fill="#fff5e1"/>
+<path d="m103 91 67-9M91 140l77-18" fill="none" stroke="#bfa885" stroke-width="1.2"/>
+<path d="m138 87-4 29-8-7-9 8 5-28Z" fill="#db5436"/>
+<path d="m54 75 5 2m9 3 10 4" stroke="#fff3dc"/>
+<path d="M130 35q31-9 24 11-4 12-25 12l1-6q18-2 18-11-1-5-17 1Z" fill="#fff6e2"/>
+<path d="M72 33q-1 21 10 34 17 10 38 1 13-10 13-35Z" fill="#fffbef"/>
+<ellipse cx="102.5" cy="33" rx="30.5" ry="8.5" fill="#fffbef"/>
+<ellipse cx="102" cy="35" rx="26" ry="5.7" fill="#79402b"/>
+<path d="M94 19C83 9 102 11 95 2m13 19c12-6-7-9 4-17" fill="none" stroke="#c97049"/>
+<path d="m94 49-5 5 6 4m14-10 6 5-5 5m-6-11-5 14" fill="none" stroke="#d5512d"/>
+</g>
+<g fill="#e86b43"><path d="m40 26 2 10 10 3-10 2-2 10-3-10-9-2 9-3Zm130 18 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/><circle cx="22" cy="63" r="2.8"/><circle cx="149" cy="15" r="2.3"/></g></svg></div>
+<p class="lead"><strong>看见 <code>new Campaign(5000, 80, 3, true)</code>，你能说出第三个参数是什么吗？</strong> 当几个参数类型相同，位置就成了调用者必须记住的规则。Builder 让调用者写出参数的名字，也给最终对象留了一次集中校验的机会。</p>
+<section id="item-02-core"><h2><em>01</em>参数越多，调用点越容易出错</h2>
+<p>书里的营养成分表只有少数必填项，其他字段大多可以省略。假如只想设置靠后的钠含量，用重载构造器时可能得先给脂肪等参数填上占位值。即使颠倒两个 <code>int</code>，编译器也未必能发现。</p>
+<div class="code "><div class="codebar"><span>Java　示意片段</span><div class="actions"><button class="copy enhanced" aria-label="复制代码"><svg aria-hidden="true" class="icon"><use href="#copy"/></svg><span>复制</span></button></div></div><pre tabindex="0"><code><span class="kw">long</span> dailyBudgetYen = <span class="num">5000</span>;
+<span class="type">Campaign</span> plan = <span class="kw">new</span> <span class="type">Campaign</span>.<span class="type">Builder</span>(dailyBudgetYen)
+        .maxBidYen(<span class="num">80</span>)
+        .region(<span class="str">&quot;</span><span class="str">Tokyo</span><span class="str">&quot;</span>)
+        .build();
+</code></pre></div>
+<p>创建 Builder 时传入必填的日预算。<code>maxBidYen</code> 和 <code>region</code> 各自更新暂存值，再返回 <code>this</code>，所以能连续调用。最后 <code>build()</code> 才产生可供业务代码使用的计划。这里的 Builder 可变，已经构建的 Campaign 则保持不变。</p>
+</section>
+<section id="item-02-design"><h2><em>02</em>三种创建方式怎么选</h2>
+<table class=""><thead><tr><th scope="col">设计选择</th><th scope="col">判断依据</th></tr></thead><tbody><tr><td>重叠构造器</td><td>参数少且组合固定时很直接。每增加一个可选项，都可能要增加重载。同类型参数的位置容易记错。</td></tr><tr><td>JavaBeans</td><td>先创建对象再调用 setter，调用点好读。但其他代码可能拿到只填了一半的对象，必填项和跨字段约束也难以同时保证。</td></tr><tr><td>Builder</td><td>可选项按名字设置，默认值集中在一处。代价是更多代码和一个中间对象。书里提到的四个左右只是经验值，要看可选项多少和未来扩展。</td></tr></tbody></table>
+<div class="note"><p><strong>子类如何接着链式调用？</strong></p><p>书中的披萨示例把公共操作放在 <code>Builder&lt;T extends Builder&lt;T&gt;&gt;</code> 中。公共方法返回 <code>self()</code>，具体子类把 <code>T</code> 绑定到自己的 Builder 类型。这样，调用父类的加配料方法后，仍能调用子类独有的方法。子类的 <code>build()</code> 还可用协变返回类型直接返回具体披萨，省去强制转换。</p></div>
+</section>
+<section id="item-02-practice"><h2><em>03</em>复用 Builder 会改掉旧计划吗？</h2>
+<p>练习约定日预算和单次出价均为正整数，且出价不能超过日预算。单独一个值是否为正，可在接收时检查。两个值之间的关系则在最终对象复制字段后检查。</p>
+<div class="code "><div class="codebar"><span>Campaign.java　片段</span><div class="actions"><button class="copy enhanced" aria-label="复制代码"><svg aria-hidden="true" class="icon"><use href="#copy"/></svg><span>复制</span></button></div></div><pre tabindex="0"><code><span class="type">Builder</span> b = <span class="kw">new</span> <span class="type">Builder</span>(<span class="num">5000</span>).maxBidYen(<span class="num">80</span>).region(<span class="str">&quot;</span><span class="str">Tokyo</span><span class="str">&quot;</span>);
+<span class="type">Campaign</span> first = b.build();
+<span class="type">Campaign</span> second = b.region(<span class="str">&quot;</span><span class="str">Osaka</span><span class="str">&quot;</span>).build();
+</code></pre></div>
+<div class="challenge" role="group" aria-label="预测结果">
+<div class="mini">试一试</div><strong>第二次构建之后，first.regions 里有哪些城市？</strong><button type="button" aria-pressed="false" data-ok="1" data-reason="对。构造器通过 List.copyOf 拿到列表快照。之后 Builder 追加 Osaka，只会影响第二份计划。"><span>A</span>只有 Tokyo</button><button type="button" aria-pressed="false" data-ok="0" data-reason="只有直接共享可变列表时才会这样。final 只能固定引用，这里还复制了列表。"><span>B</span>Tokyo 和 Osaka</button><button type="button" aria-pressed="false" data-ok="0" data-reason="这个 Builder 允许复用。两次的预算和最高出价也都合法。"><span>C</span>第二次 build 会报错</button><output aria-live="polite"></output></div>
+<p><code>List.copyOf</code> 复制的是列表结构。这里的元素是不可变的 String，因此已经够用。若元素本身会被修改，还得决定是否要复制元素。试着把预算换成 50、出价保持 80，观察异常出现在哪一步。</p>
+<div class="demo-run"><strong>运行结果</strong>
+<pre class="resultlines">[Tokyo] / [Tokyo, Osaka]
+maxBidYen exceeds dailyYen</pre></div>
+<details class="src"><summary>完整源码与自测</summary>
+<p>将源码保存为 <code>Campaign.java</code>，用 JDK 11 或更高版本运行 <code>java Campaign.java</code>。</p>
+<div class="code "><div class="codebar"><span>Campaign.java</span><div class="actions"><a href="data:text/plain;charset=utf-8;base64,aW1wb3J0IGphdmEudXRpbC5BcnJheUxpc3Q7CmltcG9ydCBqYXZhLnV0aWwuTGlzdDsKCi8vIEl0ZW0gMiAg5p6E5bu65oqV5pS+6K6h5YiS44CC5Ye65Lu35LiK6ZmQ5ZKM5pel6aKE566X6YO95Lul5pW05pWw5pel5YWD6K6h44CCCnB1YmxpYyBmaW5hbCBjbGFzcyBDYW1wYWlnbiB7CiAgICBwcml2YXRlIGZpbmFsIGxvbmcgZGFpbHlZZW4sIG1heEJpZFllbjsKICAgIHByaXZhdGUgZmluYWwgTGlzdDxTdHJpbmc+IHJlZ2lvbnM7CgogICAgcHJpdmF0ZSBDYW1wYWlnbihCdWlsZGVyIGIpIHsKICAgICAgICBkYWlseVllbiA9IGIuZGFpbHlZZW47CiAgICAgICAgbWF4QmlkWWVuID0gYi5tYXhCaWRZZW47CiAgICAgICAgcmVnaW9ucyA9IExpc3QuY29weU9mKGIucmVnaW9ucyk7CiAgICAgICAgaWYgKG1heEJpZFllbiA+IGRhaWx5WWVuKSB7CiAgICAgICAgICAgIHRocm93IG5ldyBJbGxlZ2FsQXJndW1lbnRFeGNlcHRpb24oIm1heEJpZFllbiBleGNlZWRzIGRhaWx5WWVuIik7CiAgICAgICAgfQogICAgfQoKICAgIHB1YmxpYyBzdGF0aWMgZmluYWwgY2xhc3MgQnVpbGRlciB7CiAgICAgICAgcHJpdmF0ZSBmaW5hbCBsb25nIGRhaWx5WWVuOwogICAgICAgIHByaXZhdGUgbG9uZyBtYXhCaWRZZW4gPSAxOwogICAgICAgIHByaXZhdGUgZmluYWwgTGlzdDxTdHJpbmc+IHJlZ2lvbnMgPSBuZXcgQXJyYXlMaXN0PD4oKTsKCiAgICAgICAgcHVibGljIEJ1aWxkZXIobG9uZyBkYWlseVllbikgewogICAgICAgICAgICBpZiAoZGFpbHlZZW4gPCAxKSB0aHJvdyBuZXcgSWxsZWdhbEFyZ3VtZW50RXhjZXB0aW9uKCJkYWlseVllbiIpOwogICAgICAgICAgICB0aGlzLmRhaWx5WWVuID0gZGFpbHlZZW47CiAgICAgICAgfQoKICAgICAgICBwdWJsaWMgQnVpbGRlciBtYXhCaWRZZW4obG9uZyBiaWQpIHsKICAgICAgICAgICAgaWYgKGJpZCA8IDEpIHRocm93IG5ldyBJbGxlZ2FsQXJndW1lbnRFeGNlcHRpb24oIm1heEJpZFllbiIpOwogICAgICAgICAgICBtYXhCaWRZZW4gPSBiaWQ7CiAgICAgICAgICAgIHJldHVybiB0aGlzOwogICAgICAgIH0KCiAgICAgICAgcHVibGljIEJ1aWxkZXIgcmVnaW9uKFN0cmluZyByZWdpb24pIHsKICAgICAgICAgICAgaWYgKHJlZ2lvbiA9PSBudWxsIHx8IHJlZ2lvbi5pc0JsYW5rKCkpIHsKICAgICAgICAgICAgICAgIHRocm93IG5ldyBJbGxlZ2FsQXJndW1lbnRFeGNlcHRpb24oInJlZ2lvbiIpOwogICAgICAgICAgICB9CiAgICAgICAgICAgIHJlZ2lvbnMuYWRkKHJlZ2lvbik7CiAgICAgICAgICAgIHJldHVybiB0aGlzOwogICAgICAgIH0KCiAgICAgICAgcHVibGljIENhbXBhaWduIGJ1aWxkKCkgeyByZXR1cm4gbmV3IENhbXBhaWduKHRoaXMpOyB9CiAgICB9CgogICAgcHVibGljIHN0YXRpYyB2b2lkIG1haW4oU3RyaW5nW10gYXJncykgewogICAgICAgIEJ1aWxkZXIgYiA9IG5ldyBCdWlsZGVyKDUwMDApLm1heEJpZFllbig4MCkucmVnaW9uKCJUb2t5byIpOwogICAgICAgIENhbXBhaWduIGZpcnN0ID0gYi5idWlsZCgpOwogICAgICAgIENhbXBhaWduIHNlY29uZCA9IGIucmVnaW9uKCJPc2FrYSIpLmJ1aWxkKCk7CiAgICAgICAgaWYgKCFmaXJzdC5yZWdpb25zLmVxdWFscyhMaXN0Lm9mKCJUb2t5byIpKQogICAgICAgICAgICAgICAgfHwgc2Vjb25kLnJlZ2lvbnMuc2l6ZSgpICE9IDIpIHRocm93IG5ldyBBc3NlcnRpb25FcnJvcigpOwogICAgICAgIFN5c3RlbS5vdXQucHJpbnRsbihmaXJzdC5yZWdpb25zICsgIiAvICIgKyBzZWNvbmQucmVnaW9ucyk7CgogICAgICAgIHRyeSB7CiAgICAgICAgICAgIG5ldyBCdWlsZGVyKDUwKS5tYXhCaWRZZW4oODApLmJ1aWxkKCk7CiAgICAgICAgICAgIHRocm93IG5ldyBBc3NlcnRpb25FcnJvcigiQWNjZXB0ZWQgYW4gaW52YWxpZCBjYW1wYWlnbiIpOwogICAgICAgIH0gY2F0Y2ggKElsbGVnYWxBcmd1bWVudEV4Y2VwdGlvbiBleHBlY3RlZCkgewogICAgICAgICAgICBTeXN0ZW0ub3V0LnByaW50bG4oZXhwZWN0ZWQuZ2V0TWVzc2FnZSgpKTsKICAgICAgICB9CiAgICB9Cn0K" download="Campaign.java">下载源码</a><button class="copy enhanced" aria-label="复制代码"><svg aria-hidden="true" class="icon"><use href="#copy"/></svg><span>复制</span></button></div></div><pre tabindex="0"><code><span class="kw">import</span> java.util.ArrayList;
+<span class="kw">import</span> java.util.List;
+
+<span class="comm">// Item 2  构建投放计划。出价上限和日预算都以整数日元计。</span>
+<span class="kw">public</span> <span class="kw">final</span> <span class="kw">class</span> <span class="type">Campaign</span> {
+    <span class="kw">private</span> <span class="kw">final</span> <span class="kw">long</span> dailyYen, maxBidYen;
+    <span class="kw">private</span> <span class="kw">final</span> <span class="type">List</span>&lt;<span class="type">String</span>&gt; regions;
+
+    <span class="kw">private</span> <span class="fn">Campaign</span>(<span class="type">Builder</span> b) {
+        dailyYen = b.dailyYen;
+        maxBidYen = b.maxBidYen;
+        regions = <span class="type">List</span>.copyOf(b.regions);
+        <span class="kw">if</span> (maxBidYen &gt; dailyYen) {
+            <span class="kw">throw</span> <span class="kw">new</span> <span class="type">IllegalArgumentException</span>(<span class="str">&quot;</span><span class="str">maxBidYen exceeds dailyYen</span><span class="str">&quot;</span>);
+        }
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">final</span> <span class="kw">class</span> <span class="type">Builder</span> {
+        <span class="kw">private</span> <span class="kw">final</span> <span class="kw">long</span> dailyYen;
+        <span class="kw">private</span> <span class="kw">long</span> maxBidYen = <span class="num">1</span>;
+        <span class="kw">private</span> <span class="kw">final</span> <span class="type">List</span>&lt;<span class="type">String</span>&gt; regions = <span class="kw">new</span> <span class="type">ArrayList</span>&lt;&gt;();
+
+        <span class="kw">public</span> <span class="fn">Builder</span>(<span class="kw">long</span> dailyYen) {
+            <span class="kw">if</span> (dailyYen &lt; <span class="num">1</span>) <span class="kw">throw</span> <span class="kw">new</span> <span class="type">IllegalArgumentException</span>(<span class="str">&quot;</span><span class="str">dailyYen</span><span class="str">&quot;</span>);
+            <span class="kw">this</span>.dailyYen = dailyYen;
+        }
+
+        <span class="kw">public</span> <span class="type">Builder</span> <span class="fn">maxBidYen</span>(<span class="kw">long</span> bid) {
+            <span class="kw">if</span> (bid &lt; <span class="num">1</span>) <span class="kw">throw</span> <span class="kw">new</span> <span class="type">IllegalArgumentException</span>(<span class="str">&quot;</span><span class="str">maxBidYen</span><span class="str">&quot;</span>);
+            maxBidYen = bid;
+            <span class="kw">return</span> <span class="kw">this</span>;
+        }
+
+        <span class="kw">public</span> <span class="type">Builder</span> <span class="fn">region</span>(<span class="type">String</span> region) {
+            <span class="kw">if</span> (region == <span class="kw">null</span> || region.isBlank()) {
+                <span class="kw">throw</span> <span class="kw">new</span> <span class="type">IllegalArgumentException</span>(<span class="str">&quot;</span><span class="str">region</span><span class="str">&quot;</span>);
+            }
+            regions.add(region);
+            <span class="kw">return</span> <span class="kw">this</span>;
+        }
+
+        <span class="kw">public</span> <span class="type">Campaign</span> <span class="fn">build</span>() { <span class="kw">return</span> <span class="kw">new</span> <span class="type">Campaign</span>(<span class="kw">this</span>); }
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="type">Builder</span> b = <span class="kw">new</span> <span class="type">Builder</span>(<span class="num">5000</span>).maxBidYen(<span class="num">80</span>).region(<span class="str">&quot;</span><span class="str">Tokyo</span><span class="str">&quot;</span>);
+        <span class="type">Campaign</span> first = b.build();
+        <span class="type">Campaign</span> second = b.region(<span class="str">&quot;</span><span class="str">Osaka</span><span class="str">&quot;</span>).build();
+        <span class="kw">if</span> (!first.regions.equals(<span class="type">List</span>.of(<span class="str">&quot;</span><span class="str">Tokyo</span><span class="str">&quot;</span>))
+                || second.regions.size() != <span class="num">2</span>) <span class="kw">throw</span> <span class="kw">new</span> <span class="type">AssertionError</span>();
+        <span class="type">System</span>.out.println(first.regions + <span class="str">&quot;</span><span class="str"> / </span><span class="str">&quot;</span> + second.regions);
+
+        <span class="kw">try</span> {
+            <span class="kw">new</span> <span class="type">Builder</span>(<span class="num">50</span>).maxBidYen(<span class="num">80</span>).build();
+            <span class="kw">throw</span> <span class="kw">new</span> <span class="type">AssertionError</span>(<span class="str">&quot;</span><span class="str">Accepted an invalid campaign</span><span class="str">&quot;</span>);
+        } <span class="kw">catch</span> (<span class="type">IllegalArgumentException</span> expected) {
+            <span class="type">System</span>.out.println(expected.getMessage());
+        }
+    }
+}
+</code></pre></div></details>
+</section>
+<section id="item-02-language"><h2><em>04</em>英文精读与日语面试</h2>
+<h3>原文怎么读？</h3><p><code>when faced with</code> 可补成 when you are faced with，意思是“当你面对……时”。标题里的 consider 提醒你先看调用点的复杂度，再决定要不要引入 Builder。</p>
+<table class="word"><thead><tr><th scope="col">原文短语</th><th scope="col">本节含义</th></tr></thead><tbody><tr><td>telescoping constructor</td><td>重叠构造器。想象一节节伸长的参数列表。</td></tr><tr><td>inconsistent state</td><td>不一致的状态。例如已设置出价，却还没有预算。</td></tr><tr><td>fluent API</td><td>能连续调用、读起来连贯的接口。</td></tr><tr><td>invariant</td><td>合法对象必须始终满足的条件，例如最高出价不能超过预算。</td></tr><tr><td>covariant return typing</td><td>协变返回类型。子类重写方法时能返回更具体的类型。</td></tr></tbody></table>
+<h3>用三句英语复述</h3><p class="quote" lang="en">The builder takes the required budget first. Named methods make optional settings clear. The final object checks that the bid fits the budget.</p>
+<h3>日语面试练习</h3><p lang="ja">ビルダーパターンはどんな場合に使いますか。</p>
+<details class="peek"><summary>查看回答示例</summary><p lang="ja">任意の引数が多い場合や、同じ型の引数が並ぶ場合に使います。メソッド名で値の意味が分かり、最後に複数の項目にまたがる制約も検証できます。</p></details>
+</section>
+<section id="item-02-review"><h2><em>05</em>自测与答案</h2>
+<p class="small">先说出理由，再点开问题核对答案。</p>
+<div class="quiz"><details><summary><span>01</span>把六个参数原样搬到静态工厂里，顺序问题解决了吗？</summary><p>工厂名可以解释创建的用途，却未必讲清六个位置的含义。容易弄混的可选项仍适合用具名方法设置。</p></details>
+<details><summary><span>02</span>为什么不在 maxBidYen 方法里检查所有条件？</summary><p>这个例子中预算已知，可以提前报错。但当两个字段都可变时，逐步设置的顺序可能不同，最终对象仍应检查完整状态。</p></details>
+<details><summary><span>03</span>Builder 会自动让对象不可变吗？</summary><p>不会。要限制成品对象的状态变化，包括复制可变输入、保护内部集合，以及避免暴露修改入口。</p></details>
+</div></section>
+<nav class="article-links" aria-label="相邻笔记"><a href="#item-01"><small>← ITEM 01</small>静态工厂方法与构造器</a><a class="next" href="#item-03"><small>ITEM 03 →</small>单例与枚举</a></nav>
+</article>
+<article id="item-03" data-source="https://learning.oreilly.com/library/view/effective-java-3rd/9780134686097/ch2.xhtml#lev3">
+<div class="hero"><div><div class="eyebrow">ITEM 03<span>第 2 章　创建和销毁对象</span></div>
+<h1>单例与枚举</h1><p class="en" lang="en">Enforce the singleton property with a private constructor or an enum type</p></div>
+<svg class="art" viewBox="0 0 200 166" aria-hidden="true">
+<ellipse cx="106" cy="144" rx="85" ry="10" fill="#949884" opacity=".17"/>
+<g stroke="#26353a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M36 109l87-13 57 16-2 19-95 22-51-21q-9-14 4-23Z" fill="#305757"/>
+<path d="m84 132 94-18q-5 7-1 14l-93 22q-7-6 0-18Z" fill="#fff4d9"/>
+<path d="M34 109l50 20 95-17M42 119l23 9m-24-5 15 6" fill="none" stroke="#b7c9ae" stroke-width="1.4"/>
+<path d="M27 87l98-13 44 18q9 9 0 19l-99 19-44-20Z" fill="#f1cb87"/>
+<path d="m28 90 43 19q-5 7-2 17l-42-18q5-6 1-18Z" fill="#fff8e9"/>
+<path d="m28 87 44 19 96-14M73 108q-5 9 0 19m23-13 44-8" fill="none"/>
+<path d="M52 66l84-8 45 15-1 21-86 13-50-20q-5-14 8-21Z" fill="#e86b43"/>
+<path d="m51 66 43 17 87-10M94 83q-8 10 0 24" fill="none"/>
+<path d="m95 86 84-10q-5 7-1 15l-83 13q-8-9 0-18Z" fill="#fff5e1"/>
+<path d="m103 91 67-9M91 140l77-18" fill="none" stroke="#bfa885" stroke-width="1.2"/>
+<path d="m138 87-4 29-8-7-9 8 5-28Z" fill="#db5436"/>
+<path d="m54 75 5 2m9 3 10 4" stroke="#fff3dc"/>
+<path d="M130 35q31-9 24 11-4 12-25 12l1-6q18-2 18-11-1-5-17 1Z" fill="#fff6e2"/>
+<path d="M72 33q-1 21 10 34 17 10 38 1 13-10 13-35Z" fill="#fffbef"/>
+<ellipse cx="102.5" cy="33" rx="30.5" ry="8.5" fill="#fffbef"/>
+<ellipse cx="102" cy="35" rx="26" ry="5.7" fill="#79402b"/>
+<path d="M94 19C83 9 102 11 95 2m13 19c12-6-7-9 4-17" fill="none" stroke="#c97049"/>
+<path d="m94 49-5 5 6 4m14-10 6 5-5 5m-6-11-5 14" fill="none" stroke="#d5512d"/>
+</g>
+<g fill="#e86b43"><path d="m40 26 2 10 10 3-10 2-2 10-3-10-9-2 9-3Zm130 18 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/><circle cx="22" cy="63" r="2.8"/><circle cx="149" cy="15" r="2.3"/></g></svg></div>
+<p class="lead"><strong>只有一份默认匹配规则，测试时还能换掉它吗？</strong> 先分别考虑两个问题。规则对象需要几份？调用它的代码是否必须知道这份对象从哪儿来？</p>
+<section id="item-03-core"><h2><em>01</em>唯一实例与可替换的规则</h2>
+<p>单例限制一个类的实例数量。它适合表达唯一的系统组件，也能表示无状态操作。这里用单元素枚举承载一条精确匹配规则。它实现 <code>BiPredicate&lt;String, String&gt;</code>，所以同一个调用点也能接受其他匹配规则。</p>
+<div class="code "><div class="codebar"><span>Java　示意片段</span><div class="actions"><button class="copy enhanced" aria-label="复制代码"><svg aria-hidden="true" class="icon"><use href="#copy"/></svg><span>复制</span></button></div></div><pre tabindex="0"><code><span class="kw">enum</span> <span class="type">ExactMatch</span> <span class="kw">implements</span> <span class="type">BiPredicate</span>&lt;<span class="type">String</span>, <span class="type">String</span>&gt; {
+    INSTANCE;
+    <span class="kw">public</span> <span class="kw">boolean</span> <span class="fn">test</span>(<span class="type">String</span> q, <span class="type">String</span> k) {
+        <span class="kw">return</span> q.equals(k);
+    }
+}
+</code></pre></div>
+<p><code>INSTANCE</code> 是枚举常量，也是这个类型的唯一实例。可以用 <code>ExactMatch.INSTANCE.test(query, keyword)</code> 调用。若业务方法改为接收接口，测试时就能传入忽略大小写的规则。</p>
+</section>
+<section id="item-03-design"><h2><em>02</em>三种实现的取舍</h2>
+<table class=""><thead><tr><th scope="col">设计选择</th><th scope="col">判断依据</th></tr></thead><tbody><tr><td>公开常量</td><td>私有构造器配合 public static final INSTANCE，写法直接。final 固定引用，对象内部的可变字段仍然可能变化。</td></tr><tr><td>静态工厂</td><td>把实例藏在私有字段后面，对外提供 getInstance()。可用方法引用充当 Supplier，未来也能在契约允许的范围内改变实例策略。</td></tr><tr><td>单元素枚举</td><td>声明一个常量即可。标准 Java 序列化会恢复已有的枚举常量。枚举能实现接口，但无法再继承另一个业务父类。</td></tr></tbody></table>
+<div class="note"><p><strong>为什么普通类仅靠 private 还不够？</strong></p><p>私有构造器限制了常规调用。普通类若支持序列化，默认反序列化可能得到另一个实例。书中给出的做法是把实例字段声明为 <code>transient</code>，并让 <code>readResolve()</code> 返回现有单例。若必须保留可变状态，还要单独设计状态的存储和恢复。枚举能免去这部分身份维护工作。</p></div>
+</section>
+<section id="item-03-practice"><h2><em>03</em>一次匹配，两条规则</h2>
+<p><code>eligible</code> 把固定输入交给传入的规则。把对象的选择放到方法外，测试就能独立控制比较方式。示例还会在内存中写入并读回枚举值，用 <code>==</code> 验证是否还是同一引用。</p>
+<div class="code "><div class="codebar"><span>ExactMatch.java　片段</span><div class="actions"><button class="copy enhanced" aria-label="复制代码"><svg aria-hidden="true" class="icon"><use href="#copy"/></svg><span>复制</span></button></div></div><pre tabindex="0"><code><span class="kw">static</span> <span class="kw">boolean</span> <span class="fn">eligible</span>(<span class="type">BiPredicate</span>&lt;<span class="type">String</span>, <span class="type">String</span>&gt; rule) {
+    <span class="kw">return</span> rule.test(<span class="str">&quot;</span><span class="str">Java</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">java</span><span class="str">&quot;</span>);
+}
+<span class="comm">// 在 main 中分别调用</span>
+<span class="kw">boolean</span> a = eligible(<span class="type">ExactMatch</span>.INSTANCE);
+<span class="kw">boolean</span> b = eligible(<span class="type">String</span>::equalsIgnoreCase);
+</code></pre></div>
+<div class="challenge" role="group" aria-label="预测结果">
+<div class="mini">试一试</div><strong>这两个布尔值按顺序是什么？</strong><button type="button" aria-pressed="false" data-ok="0" data-reason="第一条规则使用 String.equals，大小写不同就不相等。"><span>A</span>true / true</button><button type="button" aria-pressed="false" data-ok="1" data-reason="对。第一条精确匹配失败，第二条忽略大小写后成功。单例仍只有一份，调用方可以自由选择策略。"><span>B</span>false / true</button><button type="button" aria-pressed="false" data-ok="0" data-reason="第二次调用已传入另一种比较逻辑，不再使用默认的精确匹配。"><span>C</span>false / false</button><output aria-live="polite"></output></div>
+<p>这里的唯一性有范围。同一个 JVM 中，不同的定义类加载器可以加载出不同的类型。多个服务进程也各有自己的实例。若三台服务器必须协调同一项任务，需要额外的跨进程协调机制。</p>
+<div class="demo-run"><strong>运行结果</strong>
+<pre class="resultlines">false / true
+same instance = true</pre></div>
+<details class="src"><summary>完整源码与自测</summary>
+<p>将源码保存为 <code>ExactMatch.java</code>，用 JDK 11 或更高版本运行 <code>java ExactMatch.java</code>。</p>
+<div class="code "><div class="codebar"><span>ExactMatch.java</span><div class="actions"><a href="data:text/plain;charset=utf-8;base64,aW1wb3J0IGphdmEuaW8uKjsKaW1wb3J0IGphdmEudXRpbC5mdW5jdGlvbi5CaVByZWRpY2F0ZTsKCi8vIEl0ZW0gMyAg5peg54q25oCB55qE57K+56Gu5Yy56YWN6KeE5YiZ44CC6LCD55So5pa55L6d6LWW5o6l5Y+j44CCCnB1YmxpYyBlbnVtIEV4YWN0TWF0Y2ggaW1wbGVtZW50cyBCaVByZWRpY2F0ZTxTdHJpbmcsIFN0cmluZz4gewogICAgSU5TVEFOQ0U7CgogICAgQE92ZXJyaWRlIHB1YmxpYyBib29sZWFuIHRlc3QoU3RyaW5nIHF1ZXJ5LCBTdHJpbmcga2V5d29yZCkgewogICAgICAgIHJldHVybiBxdWVyeS5lcXVhbHMoa2V5d29yZCk7CiAgICB9CgogICAgc3RhdGljIGJvb2xlYW4gZWxpZ2libGUoQmlQcmVkaWNhdGU8U3RyaW5nLCBTdHJpbmc+IHJ1bGUpIHsKICAgICAgICByZXR1cm4gcnVsZS50ZXN0KCJKYXZhIiwgImphdmEiKTsKICAgIH0KCiAgICBwdWJsaWMgc3RhdGljIHZvaWQgbWFpbihTdHJpbmdbXSBhcmdzKSB0aHJvd3MgRXhjZXB0aW9uIHsKICAgICAgICBFeGFjdE1hdGNoIHJ1bGUgPSBFeGFjdE1hdGNoLklOU1RBTkNFOwogICAgICAgIGJvb2xlYW4gZXhhY3QgPSBlbGlnaWJsZShydWxlKTsKICAgICAgICBib29sZWFuIGlnbm9yZUNhc2UgPSBlbGlnaWJsZShTdHJpbmc6OmVxdWFsc0lnbm9yZUNhc2UpOwogICAgICAgIGlmIChleGFjdCB8fCAhaWdub3JlQ2FzZSkgdGhyb3cgbmV3IEFzc2VydGlvbkVycm9yKCk7CiAgICAgICAgU3lzdGVtLm91dC5wcmludGxuKGV4YWN0ICsgIiAvICIgKyBpZ25vcmVDYXNlKTsKCiAgICAgICAgLy8g5LuF5Zue6K+75pys56iL5bqP5Yia5YaZ5YWl55qE5p6a5Li+5bi46YeP44CCCiAgICAgICAgQnl0ZUFycmF5T3V0cHV0U3RyZWFtIGJ5dGVzID0gbmV3IEJ5dGVBcnJheU91dHB1dFN0cmVhbSgpOwogICAgICAgIHRyeSAoT2JqZWN0T3V0cHV0U3RyZWFtIG91dCA9IG5ldyBPYmplY3RPdXRwdXRTdHJlYW0oYnl0ZXMpKSB7CiAgICAgICAgICAgIG91dC53cml0ZU9iamVjdChydWxlKTsKICAgICAgICB9CiAgICAgICAgdHJ5IChPYmplY3RJbnB1dFN0cmVhbSBpbiA9IG5ldyBPYmplY3RJbnB1dFN0cmVhbSgKICAgICAgICAgICAgICAgIG5ldyBCeXRlQXJyYXlJbnB1dFN0cmVhbShieXRlcy50b0J5dGVBcnJheSgpKSkpIHsKICAgICAgICAgICAgYm9vbGVhbiBzYW1lID0gcnVsZSA9PSBpbi5yZWFkT2JqZWN0KCk7CiAgICAgICAgICAgIGlmICghc2FtZSkgdGhyb3cgbmV3IEFzc2VydGlvbkVycm9yKCk7CiAgICAgICAgICAgIFN5c3RlbS5vdXQucHJpbnRsbigic2FtZSBpbnN0YW5jZSA9ICIgKyBzYW1lKTsKICAgICAgICB9CiAgICB9Cn0K" download="ExactMatch.java">下载源码</a><button class="copy enhanced" aria-label="复制代码"><svg aria-hidden="true" class="icon"><use href="#copy"/></svg><span>复制</span></button></div></div><pre tabindex="0"><code><span class="kw">import</span> java.io.*;
+<span class="kw">import</span> java.util.function.BiPredicate;
+
+<span class="comm">// Item 3  无状态的精确匹配规则。调用方依赖接口。</span>
+<span class="kw">public</span> <span class="kw">enum</span> <span class="type">ExactMatch</span> <span class="kw">implements</span> <span class="type">BiPredicate</span>&lt;<span class="type">String</span>, <span class="type">String</span>&gt; {
+    INSTANCE;
+
+    @Override <span class="kw">public</span> <span class="kw">boolean</span> <span class="fn">test</span>(<span class="type">String</span> query, <span class="type">String</span> keyword) {
+        <span class="kw">return</span> query.equals(keyword);
+    }
+
+    <span class="kw">static</span> <span class="kw">boolean</span> <span class="fn">eligible</span>(<span class="type">BiPredicate</span>&lt;<span class="type">String</span>, <span class="type">String</span>&gt; rule) {
+        <span class="kw">return</span> rule.test(<span class="str">&quot;</span><span class="str">Java</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">java</span><span class="str">&quot;</span>);
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) <span class="kw">throws</span> <span class="type">Exception</span> {
+        <span class="type">ExactMatch</span> rule = <span class="type">ExactMatch</span>.INSTANCE;
+        <span class="kw">boolean</span> exact = eligible(rule);
+        <span class="kw">boolean</span> ignoreCase = eligible(<span class="type">String</span>::equalsIgnoreCase);
+        <span class="kw">if</span> (exact || !ignoreCase) <span class="kw">throw</span> <span class="kw">new</span> <span class="type">AssertionError</span>();
+        <span class="type">System</span>.out.println(exact + <span class="str">&quot;</span><span class="str"> / </span><span class="str">&quot;</span> + ignoreCase);
+
+        <span class="comm">// 仅回读本程序刚写入的枚举常量。</span>
+        <span class="type">ByteArrayOutputStream</span> bytes = <span class="kw">new</span> <span class="type">ByteArrayOutputStream</span>();
+        <span class="kw">try</span> (<span class="type">ObjectOutputStream</span> out = <span class="kw">new</span> <span class="type">ObjectOutputStream</span>(bytes)) {
+            out.writeObject(rule);
+        }
+        <span class="kw">try</span> (<span class="type">ObjectInputStream</span> in = <span class="kw">new</span> <span class="type">ObjectInputStream</span>(
+                <span class="kw">new</span> <span class="type">ByteArrayInputStream</span>(bytes.toByteArray()))) {
+            <span class="kw">boolean</span> same = rule == in.readObject();
+            <span class="kw">if</span> (!same) <span class="kw">throw</span> <span class="kw">new</span> <span class="type">AssertionError</span>();
+            <span class="type">System</span>.out.println(<span class="str">&quot;</span><span class="str">same instance = </span><span class="str">&quot;</span> + same);
+        }
+    }
+}
+</code></pre></div></details>
+</section>
+<section id="item-03-language"><h2><em>04</em>英文精读与日语面试</h2>
+<h3>原文怎么读？</h3><p>标题中的 <code>property</code> 指设计想保证的性质。<code>enforce</code> 表示让语言机制或实现来保证它，调用者无需靠记忆遵守约定。</p>
+<table class="word"><thead><tr><th scope="col">原文短语</th><th scope="col">本节含义</th></tr></thead><tbody><tr><td>sole instance</td><td>唯一实例。sole 强调数量只有一个。</td></tr><tr><td>with one caveat</td><td>有一点例外需要注意。后面通常会缩小前文结论的范围。</td></tr><tr><td>mock implementation</td><td>测试时替换真实依赖的模拟实现。</td></tr><tr><td>method reference</td><td>方法引用，例如 String::equalsIgnoreCase。</td></tr><tr><td>single-element enum</td><td>只有一个枚举常量的枚举类型。</td></tr></tbody></table>
+<h3>用三句英语复述</h3><p class="quote" lang="en">The enum provides one default rule. The caller takes a predicate, so tests can pass a different rule. The enum keeps its identity after deserialization.</p>
+<h3>日语面试练习</h3><p lang="ja">シングルトンを使うときに注意する点は何ですか。</p>
+<details class="peek"><summary>查看回答示例</summary><p lang="ja">インスタンスが一つでも、可変な状態があればスレッド安全性は別途考える必要があります。テストで実装を差し替えられるように、利用側にはインターフェースを渡します。</p></details>
+</section>
+<section id="item-03-review"><h2><em>05</em>自测与答案</h2>
+<p class="small">先说出理由，再点开问题核对答案。</p>
+<div class="quiz"><details><summary><span>01</span>把点击次数放进单例，用 count++ 就能安全并发计数吗？</summary><p>不能。多个线程仍可能同时读写同一个计数器。可根据一致性要求使用合适的原子计数器或同步。</p></details>
+<details><summary><span>02</span>类必须继承已有业务基类时，还能直接用枚举实现吗？</summary><p>不能。枚举已继承 Enum。可以选择私有构造器配合静态字段或静态工厂，也可以重新考虑组合。</p></details>
+<details><summary><span>03</span>同一个服务部署三个副本，全局只有一个实例吗？</summary><p>每个副本都可以有自己的实例。Java 单例本身无法保证跨进程唯一。</p></details>
+</div></section>
+<nav class="article-links" aria-label="相邻笔记"><a href="#item-02"><small>← ITEM 02</small>Builder 与多参数构造</a><a class="next" href="#item-04"><small>ITEM 04 →</small>让工具类无法实例化</a></nav>
+</article>
+<article id="item-04" data-source="https://learning.oreilly.com/library/view/effective-java-3rd/9780134686097/ch2.xhtml#lev4">
+<div class="hero"><div><div class="eyebrow">ITEM 04<span>第 2 章　创建和销毁对象</span></div>
+<h1>让工具类无法实例化</h1><p class="en" lang="en">Enforce noninstantiability with a private constructor</p></div>
+<svg class="art" viewBox="0 0 200 166" aria-hidden="true">
+<ellipse cx="106" cy="144" rx="85" ry="10" fill="#949884" opacity=".17"/>
+<g stroke="#26353a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M36 109l87-13 57 16-2 19-95 22-51-21q-9-14 4-23Z" fill="#305757"/>
+<path d="m84 132 94-18q-5 7-1 14l-93 22q-7-6 0-18Z" fill="#fff4d9"/>
+<path d="M34 109l50 20 95-17M42 119l23 9m-24-5 15 6" fill="none" stroke="#b7c9ae" stroke-width="1.4"/>
+<path d="M27 87l98-13 44 18q9 9 0 19l-99 19-44-20Z" fill="#f1cb87"/>
+<path d="m28 90 43 19q-5 7-2 17l-42-18q5-6 1-18Z" fill="#fff8e9"/>
+<path d="m28 87 44 19 96-14M73 108q-5 9 0 19m23-13 44-8" fill="none"/>
+<path d="M52 66l84-8 45 15-1 21-86 13-50-20q-5-14 8-21Z" fill="#e86b43"/>
+<path d="m51 66 43 17 87-10M94 83q-8 10 0 24" fill="none"/>
+<path d="m95 86 84-10q-5 7-1 15l-83 13q-8-9 0-18Z" fill="#fff5e1"/>
+<path d="m103 91 67-9M91 140l77-18" fill="none" stroke="#bfa885" stroke-width="1.2"/>
+<path d="m138 87-4 29-8-7-9 8 5-28Z" fill="#db5436"/>
+<path d="m54 75 5 2m9 3 10 4" stroke="#fff3dc"/>
+<path d="M130 35q31-9 24 11-4 12-25 12l1-6q18-2 18-11-1-5-17 1Z" fill="#fff6e2"/>
+<path d="M72 33q-1 21 10 34 17 10 38 1 13-10 13-35Z" fill="#fffbef"/>
+<ellipse cx="102.5" cy="33" rx="30.5" ry="8.5" fill="#fffbef"/>
+<ellipse cx="102" cy="35" rx="26" ry="5.7" fill="#79402b"/>
+<path d="M94 19C83 9 102 11 95 2m13 19c12-6-7-9 4-17" fill="none" stroke="#c97049"/>
+<path d="m94 49-5 5 6 4m14-10 6 5-5 5m-6-11-5 14" fill="none" stroke="#d5512d"/>
+</g>
+<g fill="#e86b43"><path d="m40 26 2 10 10 3-10 2-2 10-3-10-9-2 9-3Zm130 18 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/><circle cx="22" cy="63" r="2.8"/><circle cx="149" cy="15" r="2.3"/></g></svg></div>
+<p class="lead"><strong>公开类只写了静态方法，为什么别人还能 <code>new</code> 它？</strong> 对普通类而言，只要没有显式声明构造器，编译器就会补上默认构造器。公开顶层类因此也会多出一个公开的创建入口。</p>
+<section id="item-04-core"><h2><em>01</em>一个意外暴露的构造器</h2>
+<p>广告代码清洗只依赖传入的字符串。既没有每个对象各自的状态，也没有多种需要替换的策略。把操作组织在一个工具类中很自然，创建一份空对象却没有实际意义。</p>
+<div class="code "><div class="codebar"><span>Java　示意片段</span><div class="actions"><button class="copy enhanced" aria-label="复制代码"><svg aria-hidden="true" class="icon"><use href="#copy"/></svg><span>复制</span></button></div></div><pre tabindex="0"><code><span class="kw">public</span> <span class="kw">final</span> <span class="kw">class</span> <span class="type">AdCodes</span> {
+    <span class="kw">public</span> <span class="kw">static</span> <span class="type">String</span> <span class="fn">normalize</span>(<span class="type">String</span> raw) {
+        <span class="kw">return</span> raw.strip().toUpperCase(<span class="type">Locale</span>.ROOT);
+    }
+}
+<span class="comm">// 在其他类的方法里，这行仍然能编译</span>
+<span class="type">AdCodes</span> unused = <span class="kw">new</span> <span class="type">AdCodes</span>();
+</code></pre></div>
+<p><code>final</code> 禁止继承，<code>static</code> 让方法属于类。两者都不会阻止编译器生成默认构造器。显式写一个私有构造器，才会同时消除默认入口、限制普通外部代码的调用。</p>
+</section>
+<section id="item-04-design"><h2><em>02</em>零个实例和一个实例</h2>
+<table class=""><thead><tr><th scope="col">设计选择</th><th scope="col">判断依据</th></tr></thead><tbody><tr><td>只写 final</td><td>能禁止其他类继承。但公开的普通类若没有显式构造器，调用方仍能直接创建实例。</td></tr><tr><td>改成 abstract</td><td>不能直接 new 抽象类，但别人可以写一个具体子类再创建它。这还可能误导读者以为类专门为继承而设计。</td></tr><tr><td>显式私有构造器</td><td>普通外部类无法调用。外部子类也找不到可访问的父类构造器。若内部误调用也要立刻失败，可以抛出 AssertionError。</td></tr></tbody></table>
+<div class="note"><p><strong>为什么这里不需要 INSTANCE？</strong></p><p>Item 3 的匹配规则本身是一个值，能作为参数传给另一个方法。这里的清洗工具仅组织一组函数，根本不需要对象。如果以后每个地区都要使用不同的清洗规则，可以把“规则”提取为可替换的依赖，见 Item 5。</p></div>
+</section>
+<section id="item-04-practice"><h2><em>03</em>谁还能调用私有构造器？</h2>
+<p>这里约定内部代码要去掉首尾空白、按固定规则转为大写。<code>Locale.ROOT</code> 让转换不受运行机器默认语言影响。这个规则用于内部标识符，展示给用户的原始文案仍单独保存。</p>
+<div class="code "><div class="codebar"><span>AdCodes.java　片段</span><div class="actions"><button class="copy enhanced" aria-label="复制代码"><svg aria-hidden="true" class="icon"><use href="#copy"/></svg><span>复制</span></button></div></div><pre tabindex="0"><code><span class="kw">private</span> <span class="fn">AdCodes</span>() {
+    <span class="kw">throw</span> <span class="kw">new</span> <span class="type">AssertionError</span>(<span class="str">&quot;</span><span class="str">No instances</span><span class="str">&quot;</span>);
+}
+
+<span class="kw">public</span> <span class="kw">static</span> <span class="type">String</span> <span class="fn">normalize</span>(<span class="type">String</span> raw) {
+    <span class="kw">return</span> <span class="type">Objects</span>.requireNonNull(raw).strip().toUpperCase(<span class="type">Locale</span>.ROOT);
+}
+</code></pre></div>
+<div class="challenge" role="group" aria-label="预测结果">
+<div class="mini">试一试</div><strong>在 AdCodes 自己的 main 中写 new AdCodes() 会发生什么？</strong><button type="button" aria-pressed="false" data-ok="0" data-reason="private 允许类内部访问自己的构造器。"><span>A</span>编译失败</button><button type="button" aria-pressed="false" data-ok="0" data-reason="构造器会主动抛错，因此创建表达式不能正常返回对象。"><span>B</span>正常得到对象</button><button type="button" aria-pressed="false" data-ok="1" data-reason="对。private 限制访问范围，构造器中的 throw 负责拦住内部误用。显式 throw 不依赖 -ea。"><span>C</span>编译通过，运行时抛出 AssertionError</button><output aria-live="polite"></output></div>
+<p>运行示例时先看规范化结果，再检查公开构造器数量，最后验证内部错误调用。对比实验是把私有构造器整个删除，此时默认的无参构造器就会重新出现。</p>
+<div class="demo-run"><strong>运行结果</strong>
+<pre class="resultlines">JP-17
+public constructors = 0
+internal call rejected</pre></div>
+<details class="src"><summary>完整源码与自测</summary>
+<p>将源码保存为 <code>AdCodes.java</code>，用 JDK 11 或更高版本运行 <code>java AdCodes.java</code>。</p>
+<div class="code "><div class="codebar"><span>AdCodes.java</span><div class="actions"><a href="data:text/plain;charset=utf-8;base64,aW1wb3J0IGphdmEubGFuZy5yZWZsZWN0Lk1vZGlmaWVyOwppbXBvcnQgamF2YS51dGlsLkxvY2FsZTsKaW1wb3J0IGphdmEudXRpbC5PYmplY3RzOwoKLy8gSXRlbSA0ICDmjInlm7rlrprop4TliJnmlbTnkIblhoXpg6jlub/lkYrku6PnoIHvvIzkv53nlZnljp/lp4vlsZXnpLrmlofmoYjjgIIKcHVibGljIGZpbmFsIGNsYXNzIEFkQ29kZXMgewogICAgLy8g5bel5YW357G75rKh5pyJ5a6e5L6L54q25oCB77yM6Ziy5q2i6K+v55So44CCCiAgICBwcml2YXRlIEFkQ29kZXMoKSB7IHRocm93IG5ldyBBc3NlcnRpb25FcnJvcigiTm8gaW5zdGFuY2VzIik7IH0KCiAgICBwdWJsaWMgc3RhdGljIFN0cmluZyBub3JtYWxpemUoU3RyaW5nIHJhdykgewogICAgICAgIHJldHVybiBPYmplY3RzLnJlcXVpcmVOb25OdWxsKHJhdykuc3RyaXAoKS50b1VwcGVyQ2FzZShMb2NhbGUuUk9PVCk7CiAgICB9CgogICAgcHVibGljIHN0YXRpYyB2b2lkIG1haW4oU3RyaW5nW10gYXJncykgdGhyb3dzIEV4Y2VwdGlvbiB7CiAgICAgICAgU3RyaW5nIGNvZGUgPSBub3JtYWxpemUoIiAganAtMTcgICIpOwogICAgICAgIGlmICghY29kZS5lcXVhbHMoIkpQLTE3IikpIHRocm93IG5ldyBBc3NlcnRpb25FcnJvcigpOwogICAgICAgIFN5c3RlbS5vdXQucHJpbnRsbihjb2RlKTsKCiAgICAgICAgdmFyIGN0b3IgPSBBZENvZGVzLmNsYXNzLmdldERlY2xhcmVkQ29uc3RydWN0b3IoKTsKICAgICAgICBpZiAoIU1vZGlmaWVyLmlzUHJpdmF0ZShjdG9yLmdldE1vZGlmaWVycygpKQogICAgICAgICAgICAgICAgfHwgQWRDb2Rlcy5jbGFzcy5nZXRDb25zdHJ1Y3RvcnMoKS5sZW5ndGggIT0gMCkgewogICAgICAgICAgICB0aHJvdyBuZXcgQXNzZXJ0aW9uRXJyb3IoIlVuZXhwZWN0ZWQgcHVibGljIGNvbnN0cnVjdG9yIik7CiAgICAgICAgfQogICAgICAgIFN5c3RlbS5vdXQucHJpbnRsbigicHVibGljIGNvbnN0cnVjdG9ycyA9IDAiKTsKICAgICAgICB0cnkgewogICAgICAgICAgICBuZXcgQWRDb2RlcygpOyAgLy8g5Zyo57G75YaF6YOo77yM57yW6K+R5Zmo5YWB6K646L+Z5qyh6LCD55So44CCCiAgICAgICAgfSBjYXRjaCAoQXNzZXJ0aW9uRXJyb3IgZXhwZWN0ZWQpIHsKICAgICAgICAgICAgaWYgKCEiTm8gaW5zdGFuY2VzIi5lcXVhbHMoZXhwZWN0ZWQuZ2V0TWVzc2FnZSgpKSkgdGhyb3cgZXhwZWN0ZWQ7CiAgICAgICAgICAgIFN5c3RlbS5vdXQucHJpbnRsbigiaW50ZXJuYWwgY2FsbCByZWplY3RlZCIpOwogICAgICAgICAgICByZXR1cm47CiAgICAgICAgfQogICAgICAgIHRocm93IG5ldyBBc3NlcnRpb25FcnJvcigiVW5leHBlY3RlZCBpbnN0YW5jZSIpOwogICAgfQp9Cg==" download="AdCodes.java">下载源码</a><button class="copy enhanced" aria-label="复制代码"><svg aria-hidden="true" class="icon"><use href="#copy"/></svg><span>复制</span></button></div></div><pre tabindex="0"><code><span class="kw">import</span> java.lang.reflect.Modifier;
+<span class="kw">import</span> java.util.Locale;
+<span class="kw">import</span> java.util.Objects;
+
+<span class="comm">// Item 4  按固定规则整理内部广告代码，保留原始展示文案。</span>
+<span class="kw">public</span> <span class="kw">final</span> <span class="kw">class</span> <span class="type">AdCodes</span> {
+    <span class="comm">// 工具类没有实例状态，防止误用。</span>
+    <span class="kw">private</span> <span class="fn">AdCodes</span>() { <span class="kw">throw</span> <span class="kw">new</span> <span class="type">AssertionError</span>(<span class="str">&quot;</span><span class="str">No instances</span><span class="str">&quot;</span>); }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="type">String</span> <span class="fn">normalize</span>(<span class="type">String</span> raw) {
+        <span class="kw">return</span> <span class="type">Objects</span>.requireNonNull(raw).strip().toUpperCase(<span class="type">Locale</span>.ROOT);
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) <span class="kw">throws</span> <span class="type">Exception</span> {
+        <span class="type">String</span> code = normalize(<span class="str">&quot;</span><span class="str">  jp-17  </span><span class="str">&quot;</span>);
+        <span class="kw">if</span> (!code.equals(<span class="str">&quot;</span><span class="str">JP-17</span><span class="str">&quot;</span>)) <span class="kw">throw</span> <span class="kw">new</span> <span class="type">AssertionError</span>();
+        <span class="type">System</span>.out.println(code);
+
+        <span class="kw">var</span> ctor = <span class="type">AdCodes</span>.class.getDeclaredConstructor();
+        <span class="kw">if</span> (!<span class="type">Modifier</span>.isPrivate(ctor.getModifiers())
+                || <span class="type">AdCodes</span>.class.getConstructors().length != <span class="num">0</span>) {
+            <span class="kw">throw</span> <span class="kw">new</span> <span class="type">AssertionError</span>(<span class="str">&quot;</span><span class="str">Unexpected public constructor</span><span class="str">&quot;</span>);
+        }
+        <span class="type">System</span>.out.println(<span class="str">&quot;</span><span class="str">public constructors = 0</span><span class="str">&quot;</span>);
+        <span class="kw">try</span> {
+            <span class="kw">new</span> <span class="type">AdCodes</span>();  <span class="comm">// 在类内部，编译器允许这次调用。</span>
+        } <span class="kw">catch</span> (<span class="type">AssertionError</span> expected) {
+            <span class="kw">if</span> (!<span class="str">&quot;</span><span class="str">No instances</span><span class="str">&quot;</span>.equals(expected.getMessage())) <span class="kw">throw</span> expected;
+            <span class="type">System</span>.out.println(<span class="str">&quot;</span><span class="str">internal call rejected</span><span class="str">&quot;</span>);
+            <span class="kw">return</span>;
+        }
+        <span class="kw">throw</span> <span class="kw">new</span> <span class="type">AssertionError</span>(<span class="str">&quot;</span><span class="str">Unexpected instance</span><span class="str">&quot;</span>);
+    }
+}
+</code></pre></div></details>
+</section>
+<section id="item-04-language"><h2><em>04</em>英文精读与日语面试</h2>
+<h3>原文怎么读？</h3><p>把 <code>noninstantiability</code> 拆成 non + instantiable + ity，指“无法被实例化”这种性质。<code>in the absence of</code> 引出默认行为成立的前提，读到它要留意具体缺少的条件。</p>
+<table class="word"><thead><tr><th scope="col">原文短语</th><th scope="col">本节含义</th></tr></thead><tbody><tr><td>utility class</td><td>工具类，用来归拢有共同用途的静态操作。</td></tr><tr><td>explicit constructor</td><td>显式声明的构造器，包括手写的无参构造器。</td></tr><tr><td>default constructor</td><td>普通类没有显式构造器时，由编译器提供的默认构造器。</td></tr><tr><td>as a side effect</td><td>附带的结果。这里也指限制了外部继承。</td></tr><tr><td>parameterless</td><td>不接收参数的。它只描述参数数量。</td></tr></tbody></table>
+<h3>用三句英语复述</h3><p class="quote" lang="en">This class only groups static operations. A private constructor stops callers from creating instances. The explicit error also catches accidental calls inside the class.</p>
+<h3>日语面试练习</h3><p lang="ja">ユーティリティクラスを final にするだけで十分ですか。</p>
+<details class="peek"><summary>查看回答示例</summary><p lang="ja">final で継承は防げますが、インスタンスの生成は防げません。そこでコンストラクタを明示的に private にし、必要に応じて内部からの誤用も検出します。</p></details>
+</section>
+<section id="item-04-review"><h2><em>05</em>自测与答案</h2>
+<p class="small">先说出理由，再点开问题核对答案。</p>
+<div class="quiz"><details><summary><span>01</span>手写 public AdCodes() {} 算编译器生成的默认构造器吗？</summary><p>它是显式声明的无参构造器。无参说的是参数个数，默认说的是生成方式。</p></details>
+<details><summary><span>02</span>只显式声明带参数的构造器，还会自动生成无参构造器吗？</summary><p>不会。对本例这样的普通类，声明任何构造器都会阻止生成默认构造器。</p></details>
+<details><summary><span>03</span>如果将来要按地区切换规则，应直接加一个全局可变地区字段吗？</summary><p>并发请求可能互相覆盖。可以把地区作为显式参数，或为不同规则分别创建服务对象并注入。</p></details>
+</div></section>
+<nav class="article-links" aria-label="相邻笔记"><a href="#item-03"><small>← ITEM 03</small>单例与枚举</a><a class="next" href="#item-05"><small>ITEM 05 →</small>用依赖注入替换写死的资源</a></nav>
+</article>
+<article id="item-05" data-source="https://learning.oreilly.com/library/view/effective-java-3rd/9780134686097/ch2.xhtml#lev5">
+<div class="hero"><div><div class="eyebrow">ITEM 05<span>第 2 章　创建和销毁对象</span></div>
+<h1>用依赖注入替换写死的资源</h1><p class="en" lang="en">Prefer dependency injection to hardwiring resources</p></div>
+<svg class="art" viewBox="0 0 200 166" aria-hidden="true">
+<ellipse cx="106" cy="144" rx="85" ry="10" fill="#949884" opacity=".17"/>
+<g stroke="#26353a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M36 109l87-13 57 16-2 19-95 22-51-21q-9-14 4-23Z" fill="#305757"/>
+<path d="m84 132 94-18q-5 7-1 14l-93 22q-7-6 0-18Z" fill="#fff4d9"/>
+<path d="M34 109l50 20 95-17M42 119l23 9m-24-5 15 6" fill="none" stroke="#b7c9ae" stroke-width="1.4"/>
+<path d="M27 87l98-13 44 18q9 9 0 19l-99 19-44-20Z" fill="#f1cb87"/>
+<path d="m28 90 43 19q-5 7-2 17l-42-18q5-6 1-18Z" fill="#fff8e9"/>
+<path d="m28 87 44 19 96-14M73 108q-5 9 0 19m23-13 44-8" fill="none"/>
+<path d="M52 66l84-8 45 15-1 21-86 13-50-20q-5-14 8-21Z" fill="#e86b43"/>
+<path d="m51 66 43 17 87-10M94 83q-8 10 0 24" fill="none"/>
+<path d="m95 86 84-10q-5 7-1 15l-83 13q-8-9 0-18Z" fill="#fff5e1"/>
+<path d="m103 91 67-9M91 140l77-18" fill="none" stroke="#bfa885" stroke-width="1.2"/>
+<path d="m138 87-4 29-8-7-9 8 5-28Z" fill="#db5436"/>
+<path d="m54 75 5 2m9 3 10 4" stroke="#fff3dc"/>
+<path d="M130 35q31-9 24 11-4 12-25 12l1-6q18-2 18-11-1-5-17 1Z" fill="#fff6e2"/>
+<path d="M72 33q-1 21 10 34 17 10 38 1 13-10 13-35Z" fill="#fffbef"/>
+<ellipse cx="102.5" cy="33" rx="30.5" ry="8.5" fill="#fffbef"/>
+<ellipse cx="102" cy="35" rx="26" ry="5.7" fill="#79402b"/>
+<path d="M94 19C83 9 102 11 95 2m13 19c12-6-7-9 4-17" fill="none" stroke="#c97049"/>
+<path d="m94 49-5 5 6 4m14-10 6 5-5 5m-6-11-5 14" fill="none" stroke="#d5512d"/>
+</g>
+<g fill="#e86b43"><path d="m40 26 2 10 10 3-10 2-2 10-3-10-9-2 9-3Zm130 18 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/><circle cx="22" cy="63" r="2.8"/><circle cx="149" cy="15" r="2.3"/></g></svg></div>
+<p class="lead"><strong>同一条文案在 A 地区被拒，在 B 地区却能通过。两条请求同时到来时，应该由谁选词表？</strong> 由了解地区的调用方选择资源，审核类只执行审核逻辑。</p>
+<section id="item-05-core"><h2><em>01</em>从拼写检查器到文案审核</h2>
+<p>书中的拼写检查器依赖词典。语言、专业领域和测试环境都可能改变词典。若类在内部固定选择一本，真正决定行为的变量就被藏起来了。广告审核里的地区词表也是如此。</p>
+<div class="code "><div class="codebar"><span>Java　示意片段</span><div class="actions"><button class="copy enhanced" aria-label="复制代码"><svg aria-hidden="true" class="icon"><use href="#copy"/></svg><span>复制</span></button></div></div><pre tabindex="0"><code><span class="comm">// 一个全局切换开关会让请求彼此干扰</span>
+setDictionary(regionA);  <span class="comm">// 请求 A</span>
+setDictionary(regionB);  <span class="comm">// 请求 B 插入</span>
+review(<span class="str">&quot;</span><span class="str">demo</span><span class="str">&quot;</span>);          <span class="comm">// 请求 A 可能读到 B 的词表</span>
+</code></pre></div>
+<p>就算切换和查询各自都能安全地并发执行，两次操作之间也可能穿插另一个请求。给每个审核器绑定自己的规则，便不用围绕一份全局可变配置协调执行顺序。</p>
+</section>
+<section id="item-05-design"><h2><em>02</em>传入资源，还是传入工厂？</h2>
+<table class=""><thead><tr><th scope="col">设计选择</th><th scope="col">判断依据</th></tr></thead><tbody><tr><td>传入现成资源</td><td>调用者已经准备好词表时，可以直接传入。若外部仍能修改内容，先决定要观察实时变化，还是保留快照。</td></tr><tr><td>传入行为</td><td>只需要回答某个词是否命中时，用 Predicate&lt;String&gt; 表达这个问题。调用者能传入集合的 contains 方法，也能传入测试替身。</td></tr><tr><td>传入工厂</td><td>希望由使用方选择取得资源的时间时，可以传 Supplier。调用 get() 的位置和次数决定了资源何时取得，接口本身不保证每次都新建。</td></tr></tbody></table>
+<div class="note"><p><strong>怎样读 Supplier&lt;? extends Set&lt;String&gt;&gt;？</strong></p><p>这个工厂生产某种字符串集合，例如 <code>HashSet&lt;String&gt;</code>。<code>? extends</code> 让接收方既能接受返回 Set 的工厂，也能接受返回其子类型的工厂。示例在创建审核器时调用一次 <code>get()</code>，再用 <code>Set.copyOf</code> 保留快照。</p></div>
+</section>
+<section id="item-05-practice"><h2><em>03</em>两份地区词表，一个测试替身</h2>
+<p>示例按完整字符串判断是否命中。A 的禁用词包含 demo，B 的禁用词只有 test。构造器参数 <code>blocked</code> 为 true 时表示命中，所以 <code>accepts</code> 要取反。</p>
+<div class="code "><div class="codebar"><span>AdReview.java　片段</span><div class="actions"><button class="copy enhanced" aria-label="复制代码"><svg aria-hidden="true" class="icon"><use href="#copy"/></svg><span>复制</span></button></div></div><pre tabindex="0"><code><span class="kw">public</span> <span class="fn">AdReview</span>(<span class="type">Predicate</span>&lt;<span class="type">String</span>&gt; blocked) {
+    <span class="kw">this</span>.blocked = <span class="type">Objects</span>.requireNonNull(blocked);
+}
+<span class="kw">public</span> <span class="kw">boolean</span> <span class="fn">accepts</span>(<span class="type">String</span> text) {
+    <span class="kw">return</span> !blocked.test(text);
+}
+<span class="kw">public</span> <span class="kw">static</span> <span class="type">AdReview</span> <span class="fn">from</span>(<span class="type">Supplier</span>&lt;? <span class="kw">extends</span> <span class="type">Set</span>&lt;<span class="type">String</span>&gt;&gt; source) {
+    <span class="type">Set</span>&lt;<span class="type">String</span>&gt; snapshot = <span class="type">Set</span>.copyOf(source.get());
+    <span class="kw">return</span> <span class="kw">new</span> <span class="type">AdReview</span>(snapshot::contains);
+}
+</code></pre></div>
+<div class="challenge" role="group" aria-label="预测结果">
+<div class="mini">试一试</div><strong>对同一个 demo，依次调用 A、B 和规则为 word -&gt; true 的审核器，哪组是 accepts 的结果？</strong><button type="button" aria-pressed="false" data-ok="1" data-reason="对。A 和测试替身都判定命中，只有 B 允许通过。"><span>A</span>false / true / false</button><button type="button" aria-pressed="false" data-ok="0" data-reason="这组是 blocked.test 的结果。accepts 会将它取反。"><span>B</span>true / false / true</button><button type="button" aria-pressed="false" data-ok="0" data-reason="第三份测试规则没有覆盖前两份。每个审核器都持有独立的依赖。"><span>C</span>false / false / false</button><output aria-live="polite"></output></div>
+<p>放进 Spring 项目时，可以让容器负责装配稳定的依赖。若地区随请求变化，就把地区选择留给业务入口。普通单元测试直接 <code>new AdReview(word -&gt; true)</code> 即可，无须启动容器。构造器注入还能让必需依赖在签名中可见。</p>
+<div class="demo-run"><strong>运行结果</strong>
+<pre class="resultlines">false / true / false</pre></div>
+<details class="src"><summary>完整源码与自测</summary>
+<p>将源码保存为 <code>AdReview.java</code>，用 JDK 11 或更高版本运行 <code>java AdReview.java</code>。</p>
+<div class="code "><div class="codebar"><span>AdReview.java</span><div class="actions"><a href="data:text/plain;charset=utf-8;base64,aW1wb3J0IGphdmEudXRpbC5PYmplY3RzOwppbXBvcnQgamF2YS51dGlsLlNldDsKaW1wb3J0IGphdmEudXRpbC5mdW5jdGlvbi5QcmVkaWNhdGU7CmltcG9ydCBqYXZhLnV0aWwuZnVuY3Rpb24uU3VwcGxpZXI7CgovLyBJdGVtIDUgIOeUqOeyvuehruWMuemFjea8lOekuuS4jeWQjOWcsOWMuueahOivjeihqO+8jOekuuS+i+ivjeWdh+S4uuiZmuaehOOAggpwdWJsaWMgZmluYWwgY2xhc3MgQWRSZXZpZXcgewogICAgcHJpdmF0ZSBmaW5hbCBQcmVkaWNhdGU8U3RyaW5nPiBibG9ja2VkOwoKICAgIHB1YmxpYyBBZFJldmlldyhQcmVkaWNhdGU8U3RyaW5nPiBibG9ja2VkKSB7CiAgICAgICAgdGhpcy5ibG9ja2VkID0gT2JqZWN0cy5yZXF1aXJlTm9uTnVsbChibG9ja2VkKTsKICAgIH0KCiAgICBwdWJsaWMgYm9vbGVhbiBhY2NlcHRzKFN0cmluZyB0ZXh0KSB7CiAgICAgICAgcmV0dXJuICFibG9ja2VkLnRlc3QodGV4dCk7CiAgICB9CgogICAgcHVibGljIHN0YXRpYyBBZFJldmlldyBmcm9tKFN1cHBsaWVyPD8gZXh0ZW5kcyBTZXQ8U3RyaW5nPj4gc291cmNlKSB7CiAgICAgICAgU2V0PFN0cmluZz4gc25hcHNob3QgPSBTZXQuY29weU9mKHNvdXJjZS5nZXQoKSk7CiAgICAgICAgcmV0dXJuIG5ldyBBZFJldmlldyhzbmFwc2hvdDo6Y29udGFpbnMpOwogICAgfQoKICAgIHB1YmxpYyBzdGF0aWMgdm9pZCBtYWluKFN0cmluZ1tdIGFyZ3MpIHsKICAgICAgICBBZFJldmlldyBhID0gQWRSZXZpZXcuZnJvbSgoKSAtPiBTZXQub2YoImRlbW8iLCAic2FtcGxlIikpOwogICAgICAgIEFkUmV2aWV3IGIgPSBBZFJldmlldy5mcm9tKCgpIC0+IFNldC5vZigidGVzdCIpKTsKICAgICAgICBBZFJldmlldyBmYWtlID0gbmV3IEFkUmV2aWV3KHdvcmQgLT4gdHJ1ZSk7CgogICAgICAgIGlmIChhLmFjY2VwdHMoImRlbW8iKSB8fCAhYi5hY2NlcHRzKCJkZW1vIikKICAgICAgICAgICAgICAgIHx8IGZha2UuYWNjZXB0cygiZGVtbyIpKSB0aHJvdyBuZXcgQXNzZXJ0aW9uRXJyb3IoKTsKICAgICAgICBTeXN0ZW0ub3V0LnByaW50bG4oYS5hY2NlcHRzKCJkZW1vIikgKyAiIC8gIiArIGIuYWNjZXB0cygiZGVtbyIpCiAgICAgICAgICAgICAgICArICIgLyAiICsgZmFrZS5hY2NlcHRzKCJkZW1vIikpOwogICAgfQp9Cg==" download="AdReview.java">下载源码</a><button class="copy enhanced" aria-label="复制代码"><svg aria-hidden="true" class="icon"><use href="#copy"/></svg><span>复制</span></button></div></div><pre tabindex="0"><code><span class="kw">import</span> java.util.Objects;
+<span class="kw">import</span> java.util.Set;
+<span class="kw">import</span> java.util.function.Predicate;
+<span class="kw">import</span> java.util.function.Supplier;
+
+<span class="comm">// Item 5  用精确匹配演示不同地区的词表，示例词均为虚构。</span>
+<span class="kw">public</span> <span class="kw">final</span> <span class="kw">class</span> <span class="type">AdReview</span> {
+    <span class="kw">private</span> <span class="kw">final</span> <span class="type">Predicate</span>&lt;<span class="type">String</span>&gt; blocked;
+
+    <span class="kw">public</span> <span class="fn">AdReview</span>(<span class="type">Predicate</span>&lt;<span class="type">String</span>&gt; blocked) {
+        <span class="kw">this</span>.blocked = <span class="type">Objects</span>.requireNonNull(blocked);
+    }
+
+    <span class="kw">public</span> <span class="kw">boolean</span> <span class="fn">accepts</span>(<span class="type">String</span> text) {
+        <span class="kw">return</span> !blocked.test(text);
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="type">AdReview</span> <span class="fn">from</span>(<span class="type">Supplier</span>&lt;? <span class="kw">extends</span> <span class="type">Set</span>&lt;<span class="type">String</span>&gt;&gt; source) {
+        <span class="type">Set</span>&lt;<span class="type">String</span>&gt; snapshot = <span class="type">Set</span>.copyOf(source.get());
+        <span class="kw">return</span> <span class="kw">new</span> <span class="type">AdReview</span>(snapshot::contains);
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="type">AdReview</span> a = <span class="type">AdReview</span>.from(() -&gt; <span class="type">Set</span>.of(<span class="str">&quot;</span><span class="str">demo</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">sample</span><span class="str">&quot;</span>));
+        <span class="type">AdReview</span> b = <span class="type">AdReview</span>.from(() -&gt; <span class="type">Set</span>.of(<span class="str">&quot;</span><span class="str">test</span><span class="str">&quot;</span>));
+        <span class="type">AdReview</span> fake = <span class="kw">new</span> <span class="type">AdReview</span>(word -&gt; <span class="kw">true</span>);
+
+        <span class="kw">if</span> (a.accepts(<span class="str">&quot;</span><span class="str">demo</span><span class="str">&quot;</span>) || !b.accepts(<span class="str">&quot;</span><span class="str">demo</span><span class="str">&quot;</span>)
+                || fake.accepts(<span class="str">&quot;</span><span class="str">demo</span><span class="str">&quot;</span>)) <span class="kw">throw</span> <span class="kw">new</span> <span class="type">AssertionError</span>();
+        <span class="type">System</span>.out.println(a.accepts(<span class="str">&quot;</span><span class="str">demo</span><span class="str">&quot;</span>) + <span class="str">&quot;</span><span class="str"> / </span><span class="str">&quot;</span> + b.accepts(<span class="str">&quot;</span><span class="str">demo</span><span class="str">&quot;</span>)
+                + <span class="str">&quot;</span><span class="str"> / </span><span class="str">&quot;</span> + fake.accepts(<span class="str">&quot;</span><span class="str">demo</span><span class="str">&quot;</span>));
+    }
+}
+</code></pre></div></details>
+</section>
+<section id="item-05-language"><h2><em>04</em>英文精读与日语面试</h2>
+<h3>原文怎么读？</h3><p><code>prefer A to B</code> 里的 to 是介词，后面接名词或动名词。这里的 hardwiring 描述把资源选择固定在类内部的做法。读标题时可以先圈出 A 和 B，再说明替换的理由。</p>
+<table class="word"><thead><tr><th scope="col">原文短语</th><th scope="col">本节含义</th></tr></thead><tbody><tr><td>underlying resource</td><td>决定服务行为的底层资源，例如词表。</td></tr><tr><td>hardwire</td><td>在实现内部固定某个选择，使其难以替换。</td></tr><tr><td>dependency graph</td><td>依赖图，描述对象之间的依赖关系。</td></tr><tr><td>bounded wildcard</td><td>有界通配符，例如 ? extends Set&lt;String&gt;。</td></tr><tr><td>testability</td><td>可测试性。这里可以独立控制审核规则和输入。</td></tr></tbody></table>
+<h3>用三句英语复述</h3><p class="quote" lang="en">The caller chooses the policy for each region. The reviewer only asks whether the input is blocked. Tests can supply a small fake without starting a container.</p>
+<h3>日语面试练习</h3><p lang="ja">DI を使うと、なぜ単体テストが書きやすくなるのですか。</p>
+<details class="peek"><summary>查看回答示例</summary><p lang="ja">依存先をコンストラクタで受け取ると、テストでは本番の辞書の代わりに小さなテスト用の辞書を渡せます。ルールの判定だけを独立して検証できます。</p></details>
+</section>
+<section id="item-05-review"><h2><em>05</em>自测与答案</h2>
+<p class="small">先说出理由，再点开问题核对答案。</p>
+<div class="quiz"><details><summary><span>01</span>依赖注入一定要靠 Spring 吗？</summary><p>直接把依赖传给构造器就已经是依赖注入。静态工厂或 Builder 也能接收依赖。框架主要帮助管理复杂的装配关系。</p></details>
+<details><summary><span>02</span>把 Set 字段声明为 final，外部还能改变词表内容吗？</summary><p>如果仍共享同一个可变 Set，外部可以修改其中的元素。要固定内容，可在合适的边界创建快照。</p></details>
+<details><summary><span>03</span>创建后连续检查一万条文案，本例的 source.get() 会执行几次？</summary><p>通过 from 创建一个审核器时执行一次。后续 accepts 查询同一个快照。如果业务要求热更新，需要明确新的加载或替换策略。</p></details>
+</div></section>
+<nav class="article-links" aria-label="相邻笔记"><a href="#item-04"><small>← ITEM 04</small>让工具类无法实例化</a><a class="next" href="#item-06"><small>ITEM 06 →</small>避免创建不必要的对象</a></nav>
+</article>
+<article id="item-06" data-source="https://learning.oreilly.com/library/view/effective-java-3rd/9780134686097/ch2.xhtml#lev6">
+<div class="hero"><div><div class="eyebrow">ITEM 06<span>第 2 章　创建和销毁对象</span></div>
+<h1>避免创建不必要的对象</h1><p class="en" lang="en">Avoid creating unnecessary objects</p></div>
+<svg class="art" viewBox="0 0 200 166" aria-hidden="true">
+<ellipse cx="106" cy="144" rx="85" ry="10" fill="#949884" opacity=".17"/>
+<g stroke="#26353a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M36 109l87-13 57 16-2 19-95 22-51-21q-9-14 4-23Z" fill="#305757"/>
+<path d="m84 132 94-18q-5 7-1 14l-93 22q-7-6 0-18Z" fill="#fff4d9"/>
+<path d="M34 109l50 20 95-17M42 119l23 9m-24-5 15 6" fill="none" stroke="#b7c9ae" stroke-width="1.4"/>
+<path d="M27 87l98-13 44 18q9 9 0 19l-99 19-44-20Z" fill="#f1cb87"/>
+<path d="m28 90 43 19q-5 7-2 17l-42-18q5-6 1-18Z" fill="#fff8e9"/>
+<path d="m28 87 44 19 96-14M73 108q-5 9 0 19m23-13 44-8" fill="none"/>
+<path d="M52 66l84-8 45 15-1 21-86 13-50-20q-5-14 8-21Z" fill="#e86b43"/>
+<path d="m51 66 43 17 87-10M94 83q-8 10 0 24" fill="none"/>
+<path d="m95 86 84-10q-5 7-1 15l-83 13q-8-9 0-18Z" fill="#fff5e1"/>
+<path d="m103 91 67-9M91 140l77-18" fill="none" stroke="#bfa885" stroke-width="1.2"/>
+<path d="m138 87-4 29-8-7-9 8 5-28Z" fill="#db5436"/>
+<path d="m54 75 5 2m9 3 10 4" stroke="#fff3dc"/>
+<path d="M130 35q31-9 24 11-4 12-25 12l1-6q18-2 18-11-1-5-17 1Z" fill="#fff6e2"/>
+<path d="M72 33q-1 21 10 34 17 10 38 1 13-10 13-35Z" fill="#fffbef"/>
+<ellipse cx="102.5" cy="33" rx="30.5" ry="8.5" fill="#fffbef"/>
+<ellipse cx="102" cy="35" rx="26" ry="5.7" fill="#79402b"/>
+<path d="M94 19C83 9 102 11 95 2m13 19c12-6-7-9 4-17" fill="none" stroke="#c97049"/>
+<path d="m94 49-5 5 6 4m14-10 6 5-5 5m-6-11-5 14" fill="none" stroke="#d5512d"/>
+</g>
+<g fill="#e86b43"><path d="m40 26 2 10 10 3-10 2-2 10-3-10-9-2 9-3Zm130 18 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/><circle cx="22" cy="63" r="2.8"/><circle cx="149" cy="15" r="2.3"/></g></svg></div>
+<p class="lead"><strong>校验十万条素材编号时，哪件事值得只做一次？</strong> 编号每行都不同，匹配规则却可以相同。先找出每次调用都在重复做的工作，再判断复用会不会让不同请求共享可变状态。</p>
+<section id="item-06-core"><h2><em>01</em>一行 matches 隐藏了什么？</h2>
+<p>书中用罗马数字验证说明正则编译的成本。换成广告后台，假设编号必须是 AD- 加四位 ASCII 数字。零散校验可以直接写 <code>id.matches(&quot;AD-[0-9]{4}&quot;)</code>。在批处理循环中，固定表达式却会被反复编译。</p>
+<div class="code "><div class="codebar"><span>Java　示意片段</span><div class="actions"><button class="copy enhanced" aria-label="复制代码"><svg aria-hidden="true" class="icon"><use href="#copy"/></svg><span>复制</span></button></div></div><pre tabindex="0"><code><span class="kw">private</span> <span class="kw">static</span> <span class="kw">final</span> <span class="type">Pattern</span> ID = <span class="type">Pattern</span>.compile(<span class="str">&quot;</span><span class="str">AD-[0-9]{4}</span><span class="str">&quot;</span>);
+
+<span class="kw">static</span> <span class="kw">boolean</span> <span class="fn">valid</span>(<span class="type">String</span> id) {
+    <span class="kw">return</span> ID.matcher(id).matches();
+}
+</code></pre></div>
+<p>规则编译成 <code>Pattern</code> 后可以共享。每次调用 <code>matcher(id)</code> 都为当前输入创建独立的匹配状态。<code>matches()</code> 要求整串匹配，换成 <code>find()</code> 会让带有多余前后缀的字符串也可能通过。</p>
+</section>
+<section id="item-06-design"><h2><em>02</em>哪些对象值得复用？</h2>
+<table class=""><thead><tr><th scope="col">设计选择</th><th scope="col">判断依据</th></tr></thead><tbody><tr><td>不可变值</td><td>字符串字面量本身就是对象，通常无须再套一层 new String。Item 1 中的 Boolean.valueOf 也能复用已有实例。</td></tr><tr><td>昂贵的固定规则</td><td>高频使用的同一正则可以预编译。若只执行一次，先考虑代码是否足够清楚。不要因为猜测就加懒加载和缓存。</td></tr><tr><td>集合视图</td><td>Map.keySet() 是原映射的视图，映射更新后视图也会变化。不要把它当成快照，也不要依赖两次调用必定返回相同引用。</td></tr><tr><td>循环里的包装类型</td><td>Long total 在 total += value 时要拆箱、相加、再装箱。无须表示 null 的数值累加器可用 long。不能凭源码推断真实堆分配次数。</td></tr></tbody></table>
+<div class="note"><p><strong>复用的边界在哪里？</strong></p><p>数据库连接的建立成本高，常由连接池管理。给普通小对象自己做池，反而可能引入额外内存和同步成本。另一个重要边界是防御性复制。Item 2 中复制投放地区是为了隔离后续修改，删掉这次复制会改变业务结果。</p></div>
+</section>
+<section id="item-06-practice"><h2><em>03</em>统计编译次数，别猜性能倍数</h2>
+<p>练习把同一批输入交给两份实现。对照组把 <code>Pattern.compile</code> 明写在循环里，另一组调用上面的 <code>valid</code>。每行都核对两个结果，随后再统计通过数量。</p>
+<div class="code "><div class="codebar"><span>CreativeIds.java　片段</span><div class="actions"><button class="copy enhanced" aria-label="复制代码"><svg aria-hidden="true" class="icon"><use href="#copy"/></svg><span>复制</span></button></div></div><pre tabindex="0"><code><span class="type">String</span>[] rows = {<span class="str">&quot;</span><span class="str">AD-0001</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">XX-0001</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">AD-0420</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">AD-1</span><span class="str">&quot;</span>};
+<span class="kw">long</span> accepted = <span class="num">0</span>;
+<span class="kw">for</span> (<span class="type">String</span> row : rows) {
+    <span class="kw">if</span> (valid(row)) accepted++;
+}
+</code></pre></div>
+<div class="challenge" role="group" aria-label="预测结果">
+<div class="mini">试一试</div><strong>同一次类初始化后处理这四行，哪组结果正确？</strong><button type="button" aria-pressed="false" data-ok="0" data-reason="AD-1 位数不足，XX-0001 前缀错误。只有第一和第三行通过。"><span>A</span>通过 3 行，预编译 1 次</button><button type="button" aria-pressed="false" data-ok="1" data-reason="对。每一行都需要独立匹配，但同一条规则只需编译一次。"><span>B</span>通过 2 行，对照组编译 4 次，复用组编译 1 次</button><button type="button" aria-pressed="false" data-ok="0" data-reason="编译调用次数不等于总耗时。匹配、遍历以及运行时优化也会影响结果。"><span>C</span>通过 2 行，所以复用组快 4 倍</button><output aria-live="polite"></output></div>
+<p>这个实验只回答“结果是否相同”和“显式调用了几次编译”。若要评估收益，应在有代表性的输入上测量吞吐量和分配量，警惕预热、死代码消除和输入分布造成的误判。</p>
+<div class="demo-run"><strong>运行结果</strong>
+<pre class="resultlines">accepted = 2
+compile calls: 4 vs 1</pre></div>
+<details class="src"><summary>完整源码与自测</summary>
+<p>将源码保存为 <code>CreativeIds.java</code>，用 JDK 11 或更高版本运行 <code>java CreativeIds.java</code>。</p>
+<div class="code "><div class="codebar"><span>CreativeIds.java</span><div class="actions"><a href="data:text/plain;charset=utf-8;base64,aW1wb3J0IGphdmEudXRpbC5yZWdleC5QYXR0ZXJuOwoKLy8gSXRlbSA2ICDlr7nmr5Tnm7jlkIzovpPlhaXkuIvnmoTljLnphY3nu5PmnpzlkozmmL7lvI/nvJbor5HmrKHmlbDjgIIKcHVibGljIGZpbmFsIGNsYXNzIENyZWF0aXZlSWRzIHsKICAgIHByaXZhdGUgc3RhdGljIGZpbmFsIFN0cmluZyBGT1JNQVQgPSAiQUQtWzAtOV17NH0iOwogICAgcHJpdmF0ZSBzdGF0aWMgZmluYWwgUGF0dGVybiBJRCA9IFBhdHRlcm4uY29tcGlsZShGT1JNQVQpOwoKICAgIHByaXZhdGUgQ3JlYXRpdmVJZHMoKSB7IHRocm93IG5ldyBBc3NlcnRpb25FcnJvcigpOyB9CgogICAgc3RhdGljIGJvb2xlYW4gdmFsaWQoU3RyaW5nIGlkKSB7CiAgICAgICAgcmV0dXJuIElELm1hdGNoZXIoaWQpLm1hdGNoZXMoKTsKICAgIH0KCiAgICBwdWJsaWMgc3RhdGljIHZvaWQgbWFpbihTdHJpbmdbXSBhcmdzKSB7CiAgICAgICAgU3RyaW5nW10gcm93cyA9IHsiQUQtMDAwMSIsICJYWC0wMDAxIiwgIkFELTA0MjAiLCAiQUQtMSJ9OwogICAgICAgIGludCBjb21waWxlcyA9IDA7CiAgICAgICAgbG9uZyBhY2NlcHRlZCA9IDA7CiAgICAgICAgZm9yIChTdHJpbmcgcm93IDogcm93cykgewogICAgICAgICAgICAvLyDlr7nnhafnu4TmlYXmhI/kuLrmr4/kuIDooYzph43mlrDnvJbor5HjgIIKICAgICAgICAgICAgUGF0dGVybiBlYWNoVGltZSA9IFBhdHRlcm4uY29tcGlsZShGT1JNQVQpOwogICAgICAgICAgICBjb21waWxlcysrOwogICAgICAgICAgICBib29sZWFuIGV4cGVjdGVkID0gZWFjaFRpbWUubWF0Y2hlcihyb3cpLm1hdGNoZXMoKTsKICAgICAgICAgICAgYm9vbGVhbiBhY3R1YWwgPSB2YWxpZChyb3cpOwogICAgICAgICAgICBpZiAoZXhwZWN0ZWQgIT0gYWN0dWFsKSB0aHJvdyBuZXcgQXNzZXJ0aW9uRXJyb3Iocm93KTsKICAgICAgICAgICAgaWYgKGFjdHVhbCkgYWNjZXB0ZWQrKzsKICAgICAgICB9CiAgICAgICAgaWYgKGFjY2VwdGVkICE9IDIpIHRocm93IG5ldyBBc3NlcnRpb25FcnJvcigpOwogICAgICAgIFN5c3RlbS5vdXQucHJpbnRsbigiYWNjZXB0ZWQgPSAiICsgYWNjZXB0ZWQpOwogICAgICAgIFN5c3RlbS5vdXQucHJpbnRsbigiY29tcGlsZSBjYWxsczogIiArIGNvbXBpbGVzICsgIiB2cyAxIik7CiAgICB9Cn0K" download="CreativeIds.java">下载源码</a><button class="copy enhanced" aria-label="复制代码"><svg aria-hidden="true" class="icon"><use href="#copy"/></svg><span>复制</span></button></div></div><pre tabindex="0"><code><span class="kw">import</span> java.util.regex.Pattern;
+
+<span class="comm">// Item 6  对比相同输入下的匹配结果和显式编译次数。</span>
+<span class="kw">public</span> <span class="kw">final</span> <span class="kw">class</span> <span class="type">CreativeIds</span> {
+    <span class="kw">private</span> <span class="kw">static</span> <span class="kw">final</span> <span class="type">String</span> FORMAT = <span class="str">&quot;</span><span class="str">AD-[0-9]{4}</span><span class="str">&quot;</span>;
+    <span class="kw">private</span> <span class="kw">static</span> <span class="kw">final</span> <span class="type">Pattern</span> ID = <span class="type">Pattern</span>.compile(FORMAT);
+
+    <span class="kw">private</span> <span class="fn">CreativeIds</span>() { <span class="kw">throw</span> <span class="kw">new</span> <span class="type">AssertionError</span>(); }
+
+    <span class="kw">static</span> <span class="kw">boolean</span> <span class="fn">valid</span>(<span class="type">String</span> id) {
+        <span class="kw">return</span> ID.matcher(id).matches();
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+        <span class="type">String</span>[] rows = {<span class="str">&quot;</span><span class="str">AD-0001</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">XX-0001</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">AD-0420</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">AD-1</span><span class="str">&quot;</span>};
+        <span class="kw">int</span> compiles = <span class="num">0</span>;
+        <span class="kw">long</span> accepted = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="type">String</span> row : rows) {
+            <span class="comm">// 对照组故意为每一行重新编译。</span>
+            <span class="type">Pattern</span> eachTime = <span class="type">Pattern</span>.compile(FORMAT);
+            compiles++;
+            <span class="kw">boolean</span> expected = eachTime.matcher(row).matches();
+            <span class="kw">boolean</span> actual = valid(row);
+            <span class="kw">if</span> (expected != actual) <span class="kw">throw</span> <span class="kw">new</span> <span class="type">AssertionError</span>(row);
+            <span class="kw">if</span> (actual) accepted++;
+        }
+        <span class="kw">if</span> (accepted != <span class="num">2</span>) <span class="kw">throw</span> <span class="kw">new</span> <span class="type">AssertionError</span>();
+        <span class="type">System</span>.out.println(<span class="str">&quot;</span><span class="str">accepted = </span><span class="str">&quot;</span> + accepted);
+        <span class="type">System</span>.out.println(<span class="str">&quot;</span><span class="str">compile calls: </span><span class="str">&quot;</span> + compiles + <span class="str">&quot;</span><span class="str"> vs 1</span><span class="str">&quot;</span>);
+    }
+}
+</code></pre></div></details>
+</section>
+<section id="item-06-language"><h2><em>04</em>英文精读与日语面试</h2>
+<h3>原文怎么读？</h3><p>标题里 <code>unnecessary</code> 限定了 objects 的范围。读到 <code>should not be misconstrued</code> 时要留心，作者开始纠正一种过度推论。为了隔离状态而创建对象，往往值得保留。</p>
+<table class="word"><thead><tr><th scope="col">原文短语</th><th scope="col">本节含义</th></tr></thead><tbody><tr><td>functionally equivalent</td><td>功能等价。还要确认对象身份和内部状态是否影响行为。</td></tr><tr><td>performance-critical</td><td>对性能敏感的，常用来限定需要重点优化的执行路径。</td></tr><tr><td>backing object</td><td>视图背后提供真实数据的对象。</td></tr><tr><td>unintentional autoboxing</td><td>无意中发生的自动装箱，例如把累加器写成 Long。</td></tr><tr><td>defensive copying</td><td>防御性复制，用额外副本隔离外部修改。</td></tr></tbody></table>
+<h3>用三句英语复述</h3><p class="quote" lang="en">The format stays the same across rows. We compile the pattern once and create a matcher for each input. Counting compilation calls alone cannot tell us the speedup.</p>
+<h3>日语面试练习</h3><p lang="ja">正規表現を使った処理を高速化する際、何を共有しますか。</p>
+<details class="peek"><summary>查看回答示例</summary><p lang="ja">同じ正規表現を繰り返し使うなら、コンパイル済みの Pattern を共有します。Matcher は入力ごとに状態を持つため、呼び出しごとに作成します。改善効果は実際のデータで確認します。</p></details>
+</section>
+<section id="item-06-review"><h2><em>05</em>自测与答案</h2>
+<p class="small">先说出理由，再点开问题核对答案。</p>
+<div class="quiz"><details><summary><span>01</span>把 Matcher 也改为 static final，能安全地供多个请求同时使用吗？</summary><p>不能。final 固定的是引用，Matcher 仍然保存并更新匹配状态。共享 Pattern，每次调用获取独立的 Matcher。</p></details>
+<details><summary><span>02</span>保存了 map.keySet() 后，再给 map 添加一个新键。旧视图会看见它吗？</summary><p>会。若要保留当时的键集合，需要另建快照，例如使用 new HashSet&lt;&gt;(map.keySet())。</p></details>
+<details><summary><span>03</span>为了避免分配，可以把 Builder 的可变列表直接交给成品对象吗？</summary><p>如果 Builder 还会继续修改列表，就不能直接共享。先保证行为正确，再用测量决定哪些重复成本值得消除。</p></details>
+</div></section>
+<nav class="article-links" aria-label="相邻笔记"><a href="#item-05"><small>← ITEM 05</small>用依赖注入替换写死的资源</a></nav>
+</article>
 <footer class="foot"><a href="#top">↑ 返回顶部</a><span>Effective Java　第三版</span></footer>
 </main></div>
 <script>
@@ -365,7 +974,7 @@ const clean=s=>s.toLowerCase().replace(/\s+/g,'');
 const sections=all('article section'), entries=all('article');
 const items=entries.concat(sections).map(el=>{
  let isItem=el.tagName==='ARTICLE',a=el.closest('article'),title=a.querySelector('h1').textContent;
- return {id:el.id,subtitle:isItem?'全文':title, title:isItem?title:el.querySelector('h2').textContent.slice(2),raw:clean(isItem?a.querySelector('.hero').textContent+a.querySelector('.lead').textContent:el.textContent)}
+ return {id:el.id,subtitle:'Item '+Number(a.id.slice(5))+'　'+(isItem?'全文':title), title:isItem?title:el.querySelector('h2').textContent.slice(2),raw:clean(isItem?a.querySelector('.hero').textContent+a.querySelector('.lead').textContent:el.textContent)}
 });
 function search(){
  const q=clean(input.value);hits.textContent='';catalog.hidden=!!q;hits.hidden=!q;if(!q)return;
@@ -379,11 +988,49 @@ addEventListener('keydown',e=>{
  if(e.key==='/'&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();if(innerWidth<=900)menu(true);input.focus();input.select()}
 });
 const links=all('.toc a');
+const indexLinks=all('.entry');
+let current=entries[0],activeParts=sections;
+function navigate(){
+ const target=document.getElementById(location.hash.slice(1));
+ const a=target&&target.closest('article');
+ if(!a && target && !['top','contents'].includes(target.id))return;
+ current=a||entries[0];
+ entries.forEach(e=>e.hidden=e!==current);
+ activeParts=Array.from(current.querySelectorAll('section'));
+ for(const l of indexLinks){
+  const active=l.hash==='#'+current.id;
+  l.nextElementSibling.hidden=!active;
+  if(active)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current');
+ }
+ document.title=current.querySelector('h1').textContent+' | Effective Java 学习笔记总集';
+ $('.external').href=current.dataset.source;
+ $('.foot a').href='#'+current.id;
+ if(input.value){input.value='';search()}
+ menu(false);
+ const where=target&&target.closest('section');
+ if(where)where.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+ mark();
+}
+addEventListener('hashchange',navigate);
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[href^="#item-"]');
+ if(link&&link.hash===location.hash&&!event.ctrlKey&&!event.metaKey){event.preventDefault();navigate()}
+});
+navigate();
+all('.challenge').forEach(box=>{
+ const out=box.querySelector('output'), buttons=Array.from(box.querySelectorAll('button'));
+ buttons.forEach(btn=>btn.addEventListener('click',()=>{
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  out.className=btn.dataset.ok==='1'?'right':'retry';
+  out.textContent=btn.dataset.reason;
+ }));
+});
+
 function mark(){
  const view=document.documentElement,range=view.scrollHeight-innerHeight;
  $('#track').style.width=Math.max(0,Math.min(100,scrollY*100/Math.max(range,1)))+'%';
- let at=sections[0];for(const s of sections){if(s.getBoundingClientRect().top<135)at=s}
- if(range-scrollY<3)at=sections[sections.length-1];
+ let at=activeParts[0];for(const s of activeParts){if(s.getBoundingClientRect().top<135)at=s}
+ if(range-scrollY<3)at=activeParts[activeParts.length-1];
  links.forEach(l=>{let on=l.hash==='#'+at.id;l.classList.toggle('on',on);if(on)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current')});
 }
 addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);addEventListener('load',mark);
